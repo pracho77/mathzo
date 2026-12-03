@@ -7,6 +7,8 @@
 <title>MathZo - Trusted Maths Olympiads, Contests &amp; Camps by Grade</title>
 <link rel="icon" type="image/png" href="favicon.png?v=3">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="MathZo">
+<link rel="manifest" href="manifest.json">
 <meta name="description" content="Maths olympiads, contests, camps and books for students, by grade: dates, fees, registration deadlines and past papers.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MathZo">
@@ -617,10 +619,16 @@ body:not(.t-comp) .chd{display:none!important}
 .cdx .fl dd .clink,.cdx .clink{background:none;border:0;padding:0;font:inherit;color:var(--navy);text-decoration:underline;text-decoration-color:#a9b8d4;text-underline-offset:3px;cursor:pointer}
 .cdx .tpx{margin:0;font-size:15px}
 .cnote{margin:20px 0 0;font-size:13px;color:var(--mute)}
+/* tour button: compass + the word "Tour", so parents know what it does */
+.tourb{width:auto!important;gap:6px;padding:0 15px 0 10px!important;border-radius:999px!important;font:600 15px/1 var(--body);color:var(--navy)}
+/* phones: buttons level with the middle of the logo, and a clear gap before the tagline */
+@media (max-width:720px){.shw{top:-2px!important}.tag2{margin-top:18px!important}}
+/* very narrow phones: compass only, so it never crowds the logo */
+@media (max-width:359px){.tourb .tbl{display:none}.tourb{width:44px!important;padding:0!important}}
 </style>
 <header class="band hero"><div class="wrap">
   <div class="top">
-    <div class="shw" id="shw"><button class="tourb" id="tourb" type="button" aria-label="Take a quick tour" title="Take a quick tour"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M17.3 6.7L13.6 13.6 6.7 17.3 10.4 10.4z" fill="#c9581f" stroke="#c9581f" stroke-width="1.2" stroke-linejoin="round"/><path d="M6.7 17.3L10.4 10.4 13.6 13.6z" fill="#22324f" stroke="#22324f" stroke-width="1.2" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.3" fill="#fff" stroke="none"/></svg></button><button class="btn sh2" type="button" id="shb" aria-label="Share" title="Share" aria-haspopup="true" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.9l7.6-4.3M8.2 13.1l7.6 4.3"/></svg></button><div id="shov" hidden></div><div class="shm" id="shm" hidden><div class="shtt" id="shtt" hidden><span id="shtn"></span><button type="button" id="shx" aria-label="Close">✕</button></div><div class="shs" aria-hidden="true"><span style="left:8%;top:10%;transform:rotate(-12deg)">π</span><span style="left:78%;top:6%;transform:rotate(10deg)">∑</span><span style="left:40%;top:40%;transform:rotate(-8deg)">√</span><span style="left:88%;top:60%;transform:rotate(0deg)">∞</span><span style="left:14%;top:74%;transform:rotate(-10deg)">θ</span><span style="left:60%;top:90%;transform:rotate(-6deg)">x²</span></div><p class="shp" id="shp"></p><div class="shbtns"><button type="button" id="shcp"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>Copy message</button><a id="shwa" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>WhatsApp</a></div></div></div>
+    <div class="shw" id="shw"><button class="tourb" id="tourb" type="button" aria-label="Take a quick tour" title="Take a quick tour"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M17.3 6.7L13.6 13.6 6.7 17.3 10.4 10.4z" fill="#c9581f" stroke="#c9581f" stroke-width="1.2" stroke-linejoin="round"/><path d="M6.7 17.3L10.4 10.4 13.6 13.6z" fill="#22324f" stroke="#22324f" stroke-width="1.2" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.3" fill="#fff" stroke="none"/></svg><span class="tbl">Tour</span></button><button class="btn sh2" type="button" id="shb" aria-label="Share" title="Share" aria-haspopup="true" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.9l7.6-4.3M8.2 13.1l7.6 4.3"/></svg></button><div id="shov" hidden></div><div class="shm" id="shm" hidden><div class="shtt" id="shtt" hidden><span id="shtn"></span><button type="button" id="shx" aria-label="Close">✕</button></div><div class="shs" aria-hidden="true"><span style="left:8%;top:10%;transform:rotate(-12deg)">π</span><span style="left:78%;top:6%;transform:rotate(10deg)">∑</span><span style="left:40%;top:40%;transform:rotate(-8deg)">√</span><span style="left:88%;top:60%;transform:rotate(0deg)">∞</span><span style="left:14%;top:74%;transform:rotate(-10deg)">θ</span><span style="left:60%;top:90%;transform:rotate(-6deg)">x²</span></div><p class="shp" id="shp"></p><div class="shbtns"><button type="button" id="shcp"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>Copy message</button><a id="shwa" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>WhatsApp</a></div></div></div>
     <div>
       <div class="brand"><h1 class="wm"><img src="mathzo-logo.png" alt="MathZo" width="640" height="159"></h1></div>
       <p class="tag2"><b>Find your next challenge:</b> <span class="tl">maths competitions, camps &amp; books, by grade</span></p>
@@ -1238,6 +1246,8 @@ document.querySelector('.tabs').addEventListener('keydown',e=>{if(e.key!=='Arrow
 const jump=(find,top)=>[150,700].forEach(ms=>setTimeout(()=>{const n=find();if(n)scrollTo({top:top(n),behavior:'instant'})},ms));
 /* open the tab, exam, camp or book that the address after # names */
 function goHash(){const h=decodeURIComponent(location.hash.slice(1)),x=LINKS[h];
+  // mathzo.com/#tour opens the guided tour (for links sent to new visitors); the #tour is then dropped so a reload doesn't reopen it
+  if(h==='tour'){try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}if(window.malogicTour)window.malogicTour();return}
   if(!x){setTab(h==='camps'?'camps':/^(books|res|b\d)/.test(h)?'res':'comp');return}
   if(x.kind==='exam'){setTab('comp');$('q').value='';Object.keys(F).forEach(k=>F[k]=false);document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));updateFx();
     const shown=()=>[...document.querySelectorAll('.row')].some(r=>r.dataset.k===x.item.name);
@@ -1289,6 +1299,8 @@ fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
 (()=>{const $=id=>document.getElementById(id);
 const pick=(btn,box)=>innerWidth<=720?document.querySelector(btn):document.querySelector(box);
 // tab: which tab the step needs; the tour switches to it before pointing at anything
+// phones only: how to keep MathZo on the home screen (a site can't add itself on iPhone)
+const ua=navigator.userAgent,HOME=/iPhone|iPad/.test(ua)?' 📲 Tip: tap the Share button, then "Add to Home Screen".':/Android/.test(ua)?' 📲 Tip: in Chrome, tap ⋮, then "Add to Home screen".':'';
 const S=[
  {welcome:1,t:'Welcome to MathZo 👋',x:'Maths competitions, camps & hand-picked books, with dates, fees & past papers, by grade. Take a quick tour?'},
  {tab:'comp',el:()=>document.querySelector('.board'),t:'Next up',x:'Upcoming exam dates, soonest first, with how many days are left. Pick your grade to see only what you can take.'},
@@ -1299,11 +1311,14 @@ const S=[
  {tab:'res',el:()=>pick('#res .pfb','#rtabs'),t:'Books & websites',x:'Hand-picked books by grade, exam & topic (start with "Start here"), then free practice websites.'},
  {tab:'res',el:()=>document.querySelector('#res .rh .sug'),t:'Help us improve',x:'Suggest a competition, camp, book or website we have missed. Spotted a mistake? Use "Report error" at the end of each section. Your message opens in WhatsApp.'},
  {tab:'comp',el:()=>document.querySelector('.ygw .shi'),t:'Share just one thing',x:"Use the share icon to send one section, or one exam, camp, book or website. This one sends your grade's list."},
- {el:()=>document.getElementById('shb'),t:'Share MathZo',x:'Send the whole site to friends, parents & teachers on WhatsApp, or copy the message.'}
+ {el:()=>document.getElementById('shb'),t:'Share MathZo',x:'Send the whole site to friends, parents & teachers on WhatsApp, or copy the message.'+HOME}
 ];
 let i=0;const T=$('tour'),sp=$('tspot'),cd=$('tcard');
 const onTab=t=>{const b=document.querySelector(`.tabs [data-tab="${t}"]`);if(b&&b.getAttribute('aria-selected')!=='true')setTab(t)};
-const place=()=>{const s=S[i];if(s.welcome)return;const e=s.el();if(!e)return;const r0=e.getBoundingClientRect(),p=8,r={top:r0.top,left:r0.left,width:r0.width,height:Math.min(r0.height,innerHeight*0.42)};r.bottom=r.top+r.height;
+const place=()=>{const s=S[i];if(s.welcome)return;const e=s.el();if(!e)return;const r0=e.getBoundingClientRect(),p=8,cap=innerHeight*0.42;let h=Math.min(r0.height,cap);
+  // a tall box (Next up) is cut at the end of the last whole exam that fits, never through one
+  if(r0.height>cap){const ends=[...e.querySelectorAll('.ev')].map(x=>x.getBoundingClientRect().bottom-r0.top).filter(b=>b<=cap);if(ends.length)h=Math.max(...ends)}
+  const r={top:r0.top,left:r0.left,width:r0.width,height:h};r.bottom=r.top+r.height;
  sp.style.cssText=`top:${r.top-p}px;left:${r.left-p}px;width:${r.width+2*p}px;height:${r.height+2*p}px`;
  const W=innerWidth,H=innerHeight,cw=Math.min(340,W-24);cd.style.width=cw+'px';
  let left=Math.min(Math.max(12,r.left),W-cw-12);const ch=cd.offsetHeight;
