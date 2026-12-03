@@ -7,6 +7,17 @@
 <title>MathZo - Maths Competitions, Camps & Books</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Maths olympiads, contests, camps and books for students, by grade: dates, fees, registration deadlines and past papers.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MathZo">
+<meta property="og:url" content="https://mathzo.com/">
+<meta property="og:title" content="MathZo - Maths competitions, camps &amp; books">
+<meta property="og:description" content="Maths olympiads, contests, camps and books for students, by grade: dates, fees, registration deadlines and past papers.">
+<meta property="og:image" content="https://mathzo.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MathZo logo">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body class="t-comp">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap">
@@ -181,7 +192,7 @@ footer p{margin:0 0 6px}
 .rtabs button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
 .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
 .bk{background:#fff;border:1px solid var(--line);border-left:4px solid var(--c,#c9581f);border-radius:12px;padding:14px 16px;scroll-margin-top:90px}
-.bk:target{outline:3px solid #f0b48c;outline-offset:2px}
+.bk:target,.bk.hit{outline:3px solid #f0b48c;outline-offset:2px}
 .bk h4{margin:0;font:600 16px/1.35 var(--disp);color:var(--navy)}
 .bk .au{margin:4px 0 10px;font-size:14px;color:var(--mute)}
 .bk .ch{display:flex;flex-wrap:wrap;gap:6px}
@@ -1038,6 +1049,13 @@ const SHI='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="1
 /* text = a labelled pill ("Share"); without it, a round icon */
 const shBtn=(kind,id,label,text)=>`<button type="button" class="${text?'shc':'shi'}" data-sh="${kind}" data-id="${esc(id)}" aria-label="${esc(label)}" title="${esc(label)}">${SHI}${text?esc(text):''}</button>`;
 const nice=v=>v&&v!=='-';
+/* one short address per exam, camp and book, e.g. mathzo.com/#ioqm (made from the bold short name) */
+const slug=s=>String(s).toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+let LINKS={},SLUG=new Map();
+function makeLinks(){LINKS={};SLUG=new Map();
+  const add=(kind,item,name)=>{let s=slug(name);if(!s)return;if(LINKS[s]||['camps','books','res'].includes(s))s=kind+'-'+s;if(!LINKS[s]){LINKS[s]={kind,item};SLUG.set(item,s)}};
+  C.forEach(k=>add('exam',k,splitName(k.name)[0]));(D.camps||[]).forEach(r=>add('camp',r,cname(r)[0]));(D.books||[]).forEach(b=>add('book',b,b.t))}
+const link=x=>SLUG.has(x)?'#'+SLUG.get(x):'';
 /* only one web address per message (ours): the claude.ai phone app warns about links that carry other addresses */
 // the #part opens that tab
 const foot=(h='')=>'\n\nShared from *MathZo*: maths competitions, camps & books, by grade\n👉 '+SHARE_URL+h;
@@ -1049,7 +1067,7 @@ function exMsg(k){
   if(k.nextReg)L.push('⏰ Register by '+fd(k.nextReg));
   if(x.aw)L.push('🏅 '+x.aw);
   L.push('',`📝 Register, official website & past papers: open ${t1} on MathZo`);
-  return L.join('\n')+FOOT;
+  return L.join('\n')+foot(link(k));
 }
 /* 📅 link that opens Google Calendar with an all-day event filled in (claude.ai can't save .ics files).
    Registration = the deadline day; exam = its whole date range. Google's end date is the day after. */
@@ -1081,7 +1099,7 @@ function bookMsg(b){
   if((b.best||[]).length)L.push('Good for: '+b.best.join(', '));
   const at=[b.free?'Free official PDF':'',urls(b.amz).length?'Amazon':b.web?'Publisher site':''].filter(Boolean);
   if(at.length)L.push('','🔗 '+at.join(' & ')+(at.length>1?' links':' link')+' on MathZo');
-  return L.join('\n')+foot('#books');
+  return L.join('\n')+foot(link(b)||'#books');
 }
 const siteMsg=s=>`🌐 *${s.n}*${s.d?'\n\n'+s.d:''}\n\n🔗 Link on MathZo, under Books & websites`+foot('#books');
 /* a grade's upcoming exams, soonest first, plus its "Start here" books */
@@ -1107,7 +1125,7 @@ function campMsg(r){
   L.push('📅 Camp dates: '+(NG(r[9])?'Not given':r[9]));
   if(!NG(r[10]))L.push('⏰ Apply by '+r[10]);
   if(!NG(r[18]))L.push('','✨ '+r[18]);
-  return L.join('\n')+foot('#camps')}
+  return L.join('\n')+foot(link(r)||'#camps')}
 function secMsg(id){const nb=(D.books||[]).length,ns=(D.sites||[]).length,nc=(D.camps||[]).length;
   if(id==='camps')return['🧠 *Maths camps*\n🌍 '+nc+' camps in India & abroad, many free or fully funded, with dates, cost & how to get in\n\nSee them all on MathZo:\n👉 '+SHARE_URL+'#camps','Share Camps'];
   if(id==='res')return['📚 *Maths olympiad books & websites*\n📖 '+nb+' hand-picked books & '+ns+' websites to prepare for maths contests & olympiads, by grade, exam & topic\n\nSee them all on MathZo:\n👉 '+SHARE_URL+'#books','Share Books & websites'];
@@ -1216,6 +1234,17 @@ function setTab(t,scroll){if(!['comp','camps','res'].includes(t))t='comp';docume
   if(scroll){const n=document.querySelector('.tabsw');if(n&&n.getBoundingClientRect().top<0)scrollTo({top:n.getBoundingClientRect().top+scrollY-8,behavior:'instant'})}}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)setTab(b.dataset.tab,true)});
 document.querySelector('.tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const bs=[...document.querySelectorAll('.tabs [data-tab]')],i=bs.indexOf(document.activeElement);if(i<0)return;const n=bs[(i+(e.key==='ArrowRight'?1:bs.length-1))%bs.length];n.focus();setTab(n.dataset.tab)});
+/* jump (no smooth scroll) to what a link names; done twice because covers and fonts loading after the first jump move the page */
+const jump=(find,top)=>[150,700].forEach(ms=>setTimeout(()=>{const n=find();if(n)scrollTo({top:top(n),behavior:'instant'})},ms));
+/* open the tab, exam, camp or book that the address after # names */
+function goHash(){const h=decodeURIComponent(location.hash.slice(1)),x=LINKS[h];
+  if(!x){setTab(h==='camps'?'camps':/^(books|res|b\d)/.test(h)?'res':'comp');return}
+  if(x.kind==='exam'){setTab('comp');$('q').value='';Object.keys(F).forEach(k=>F[k]=false);document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));updateFx();
+    const shown=()=>[...document.querySelectorAll('.row')].some(r=>r.dataset.k===x.item.name);
+    open.add(x.item.name);list();if(!shown())setGrade('');jump(()=>[...document.querySelectorAll('.row')].find(r=>r.dataset.k===x.item.name),rowY)}
+  else if(x.kind==='camp'){const i=D.camps.indexOf(x.item);setTab('camps');CO=i;camps();jump(()=>document.querySelector(`.cc[data-ci="${i}"]`),n=>n.getBoundingClientRect().top+scrollY-12)}
+  else{setTab('res');RT='All';RG='';RE='';resources();const i=D.books.indexOf(x.item);jump(()=>{const n=$('b'+i);if(n)n.classList.add('hit');return n},n=>n.getBoundingClientRect().top+scrollY-innerHeight/3)}
+  try{history.replaceState(null,'','#'+h)}catch(_){}}
 const cOpen=i=>{CO=CO===i?-1:i;camps();const n=document.querySelector(`.cc[data-ci="${i}"]`);if(n)n.scrollIntoView({behavior:'smooth',block:CO===i?'start':'nearest'})};
 $('cgrid').addEventListener('click',e=>{const lc=e.target.closest('[data-comp]');if(lc){setTab('comp');$('q').value=lc.dataset.comp;list();const m=document.querySelector('main.lst');scrollTo({top:m.getBoundingClientRect().top+scrollY,behavior:'smooth'});return}
   const x=e.target.closest('[data-cclose]');if(x){cOpen(+x.dataset.cclose);return}
@@ -1250,7 +1279,7 @@ fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
   RG=$('gr').value&&+$('gr').value>=1?$('gr').value:'';
   board();list();resources();camps();
   $('tnc').textContent=C.length;$('tnk').textContent=(d.camps||[]).length;
-  setTab(location.hash==='#camps'?'camps':/^#(books|res|b\d)/.test(location.hash)?'res':'comp');
+  makeLinks();goHash();
 }).catch(()=>{$('board').innerHTML='<p class="empty">The competition list could not be loaded. Please refresh the page.</p>'});
 }
 
@@ -1301,5 +1330,7 @@ let seen=false;try{seen=localStorage.getItem('malogic_tour')==='done'}catch(_){}
 $('thint').hidden=seen;$('thgo').onclick=()=>start(1);$('thx').onclick=done;
 window.malogicTour=start})();
 </script>
+<!-- Cloudflare Web Analytics: counts visits; the token is public by design -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "384864e6fa034199823ce6817265ec4a"}'></script>
 </body>
 </html>
