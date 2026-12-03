@@ -1074,7 +1074,7 @@ function exMsg(k){
   L.push(k.nextEx?'📅 Exam: '+fd(k.nextEx)+(k.nextEx.who?` (${k.nextEx.who})`:''):k.state==='none'?'📅 Dates set by schools':'📅 Next dates not announced yet');
   if(k.nextReg)L.push('⏰ Register by '+fd(k.nextReg));
   if(x.aw)L.push('🏅 '+x.aw);
-  L.push('',`📝 Register, official website & past papers: open ${t1} on MathZo`);
+  L.push('',`📝 Register, official website & past papers: open ${t1} on *MathZo*`);
   return L.join('\n')+foot(link(k));
 }
 /* 📅 link that opens Google Calendar with an all-day event filled in (claude.ai can't save .ics files).
@@ -1106,10 +1106,10 @@ function bookMsg(b){
   const r=String(b.rating||'').match(/[\d.]+/);if(r)L.push(`⭐ ${r[0]} out of 5`);
   if((b.best||[]).length)L.push('Good for: '+b.best.join(', '));
   const at=[b.free?'Free official PDF':'',urls(b.amz).length?'Amazon':b.web?'Publisher site':''].filter(Boolean);
-  if(at.length)L.push('','🔗 '+at.join(' & ')+(at.length>1?' links':' link')+' on MathZo');
+  if(at.length)L.push('','🔗 '+at.join(' & ')+(at.length>1?' links':' link')+' on *MathZo*');
   return L.join('\n')+foot(link(b)||'#books');
 }
-const siteMsg=s=>`🌐 *${s.n}*${s.d?'\n\n'+s.d:''}\n\n🔗 Link on MathZo, under Books & websites`+foot('#books');
+const siteMsg=s=>`🌐 *${s.n}*${s.d?'\n\n'+s.d:''}\n\n🔗 Link on *MathZo*, under Books & websites`+foot('#books');
 /* a grade's upcoming exams, soonest first, plus its "Start here" books */
 function gradeMsg(v){
   if(v==='')return SHARE_TXT;
@@ -1135,9 +1135,9 @@ function campMsg(r){
   if(!NG(r[18]))L.push('','✨ '+r[18]);
   return L.join('\n')+foot(link(r)||'#camps')}
 function secMsg(id){const nb=(D.books||[]).length,ns=(D.sites||[]).length,nc=(D.camps||[]).length;
-  if(id==='camps')return['🧠 *Maths camps*\n🌍 '+nc+' camps in India & abroad, many free or fully funded, with dates, cost & how to get in\n\nSee them all on MathZo:\n👉 '+SHARE_URL+'#camps','Share Camps'];
-  if(id==='res')return['📚 *Maths olympiad books & websites*\n📖 '+nb+' hand-picked books & '+ns+' websites to prepare for maths contests & olympiads, by grade, exam & topic\n\nSee them all on MathZo:\n👉 '+SHARE_URL+'#books','Share Books & websites'];
-  return['🏆 *Maths competitions*\n📅 '+C.length+' competitions with dates, fees & past papers, by grade\n\nSee them all on MathZo:\n👉 '+SHARE_URL,'Share Competitions']}
+  if(id==='camps')return['🧠 *Maths camps*\n🌍 '+nc+' camps in India & abroad, many free or fully funded, with dates, cost & how to get in\n\nSee them all on *MathZo*:\n👉 '+SHARE_URL+'#camps','Share Camps'];
+  if(id==='res')return['📚 *Maths olympiad books & websites*\n📖 '+nb+' hand-picked books & '+ns+' websites to prepare for maths contests & olympiads, by grade, exam & topic\n\nSee them all on *MathZo*:\n👉 '+SHARE_URL+'#books','Share Books & websites'];
+  return['🏆 *Maths competitions*\n📅 '+C.length+' competitions with dates, fees & past papers, by grade\n\nSee them all on *MathZo*:\n👉 '+SHARE_URL,'Share Competitions']}
 function shareMsg(kind,id){
   if(kind==='exam'){const k=C.find(y=>y.name===id);return k&&[exMsg(k),'Share '+splitName(k.name)[0]]}
   if(kind==='book'){const b=(D.books||[])[+id];return b&&[bookMsg(b),'Share this book']}
