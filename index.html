@@ -1000,7 +1000,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeFb()});
 /* Send is a real link, not a submit button: claude.ai's frame blocks windows opened from code
    (window.open fails silently), but lets link taps through. Its address follows what is typed. */
 const fbMsg=()=>`${$('fbt').value} (MathZo)\n${['Competition','Competition','Competition','Resource','Camp'][$('fbt').selectedIndex]}: ${$('fbn').value.trim()}\nWebsite: ${$('fbl').value.trim()}\nDetails: ${$('fbd').value.trim()}\nFrom: ${$('fbw').value.trim()}`;
-const fbHref=()=>D.whatsapp?'https://wa.me/'+String(D.whatsapp).replace(/\D/g,'')+'?text='+encodeURIComponent(fbMsg())
+const fbHref=()=>D.whatsapp?'https://api.whatsapp.com/send?phone='+String(D.whatsapp).replace(/\D/g,'')+'&text='+encodeURIComponent(fbMsg())
   :D.email?'mailto:'+D.email+'?subject='+encodeURIComponent($('fbt').value)+'&body='+encodeURIComponent(fbMsg()):D.formUrl;
 const fbSync=()=>{$('fbs').href=fbHref()};
 $('fbf').addEventListener('input',fbSync);$('fbf').addEventListener('change',fbSync);
@@ -1263,7 +1263,8 @@ fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
     
     document.querySelector('.ygw').insertAdjacentHTML('beforeend',shBtn('grade','','Share the list for this grade'));
     let SHX=SHARE_TXT;
-    const shSet=(txt,title)=>{SHX=txt;$('shp').innerHTML=esc(txt).replace(/\*([^*]+)\*/g,'<b>$1</b>').replace(/\n/g,'<br>');$('shwa').href='https://wa.me/?text='+encodeURIComponent(txt);$('shtn').textContent=title||'';$('shtt').hidden=!title};
+    // api.whatsapp.com, not wa.me: wa.me's redirect turns emojis into � (found Dec 3, 2026)
+    const shSet=(txt,title)=>{SHX=txt;$('shp').innerHTML=esc(txt).replace(/\*([^*]+)\*/g,'<b>$1</b>').replace(/\n/g,'<br>');$('shwa').href='https://api.whatsapp.com/send?text='+encodeURIComponent(txt);$('shtn').textContent=title||'';$('shtt').hidden=!title};
     /* mod = opened from an exam, book, website or grade: centred, with a dimmed page behind */
     const shT=(o,mod)=>{const m=!!(o&&mod);$('shm').hidden=!o;$('shov').hidden=!m;$('shw').classList.toggle('mod',m);$('shm').classList.toggle('mod',m);$('shb').setAttribute('aria-expanded',!!(o&&!mod))};
     shSet(SHARE_TXT);
