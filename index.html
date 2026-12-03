@@ -371,7 +371,7 @@ body.tour2 .bar .reslink{visibility:hidden}
 .ppx a:hover{background:var(--greensoft)!important;border-color:var(--green)!important}
 .ppx a .ico{stroke:var(--green)!important}
 /* tour welcome */
-.tour.wel .tspot{box-shadow:0 0 0 9999px rgba(20,30,50,.55);outline:0}
+.tour.wel .tspot,.tour.mid .tspot{box-shadow:0 0 0 9999px rgba(20,30,50,.55);outline:0}
 .tour.wel .tcard{text-align:center;padding:24px 22px 18px}
 .tour.wel .tcard h3{font-size:22px;margin-bottom:8px}
 .tour.wel .tnav{flex-direction:column-reverse;gap:10px}
@@ -619,6 +619,9 @@ body:not(.t-comp) .chd{display:none!important}
 .cdx .fl dd .clink,.cdx .clink{background:none;border:0;padding:0;font:inherit;color:var(--navy);text-decoration:underline;text-decoration-color:#a9b8d4;text-underline-offset:3px;cursor:pointer}
 .cdx .tpx{margin:0;font-size:15px}
 .cnote{margin:20px 0 0;font-size:13px;color:var(--mute)}
+/* Suggest and the grade picker stay quiet: soft outline, so the listings get the attention */
+.btn.red.sug{background:#fff!important;border-color:#a9b8d4!important;color:var(--navy)!important;font-weight:500!important}.btn.red.sug .ico{stroke:var(--navy)!important}.btn.red.sug:hover{border-color:var(--navy)!important}
+#gr2{border-color:#a9b8d4!important}#gr2:hover,#gr2:focus{border-color:var(--navy)!important}
 /* tour button: compass + the word "Tour", so parents know what it does */
 .tourb{width:auto!important;gap:6px;padding:0 15px 0 10px!important;border-radius:999px!important;font:600 15px/1 var(--body);color:var(--navy)}
 /* phones: buttons level with the middle of the logo, and a clear gap before the tagline */
@@ -1300,7 +1303,7 @@ fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
 const pick=(btn,box)=>innerWidth<=720?document.querySelector(btn):document.querySelector(box);
 // tab: which tab the step needs; the tour switches to it before pointing at anything
 // phones only: how to keep MathZo on the home screen (a site can't add itself on iPhone)
-const ua=navigator.userAgent,HOME=/iPhone|iPad/.test(ua)?' 📲 Tip: tap the Share button, then "Add to Home Screen".':/Android/.test(ua)?' 📲 Tip: in Chrome, tap ⋮, then "Add to Home screen".':'';
+const ua=navigator.userAgent,HOME=/iPhone|iPad/.test(ua)?'Tap Share, then "View More", then "Add to Home Screen". MathZo will sit on your phone like an app, one tap away.':/Android/.test(ua)?'In Chrome, tap the ⋮ menu, then "Add to Home screen" (or "Install app"). MathZo will sit on your phone like an app, one tap away.':'';
 const S=[
  {welcome:1,t:'Welcome to MathZo 👋',x:'Maths competitions, camps & hand-picked books, with dates, fees & past papers, by grade. Take a quick tour?'},
  {tab:'comp',el:()=>document.querySelector('.board'),t:'Next up',x:'Upcoming exam dates, soonest first, with how many days are left. Pick your grade to see only what you can take.'},
@@ -1311,11 +1314,12 @@ const S=[
  {tab:'res',el:()=>pick('#res .pfb','#rtabs'),t:'Books & websites',x:'Hand-picked books by grade, exam & topic (start with "Start here"), then free practice websites.'},
  {tab:'res',el:()=>document.querySelector('#res .rh .sug'),t:'Help us improve',x:'Suggest a competition, camp, book or website we have missed. Spotted a mistake? Use "Report error" at the end of each section. Your message opens in WhatsApp.'},
  {tab:'comp',el:()=>document.querySelector('.ygw .shi'),t:'Share just one thing',x:"Use the share icon to send one section, or one exam, camp, book or website. This one sends your grade's list."},
- {el:()=>document.getElementById('shb'),t:'Share MathZo',x:'Send the whole site to friends, parents & teachers on WhatsApp, or copy the message.'+HOME}
+ {el:()=>document.getElementById('shb'),t:'Share MathZo',x:'Send the whole site to friends, parents & teachers on WhatsApp, or copy the message.'}
 ];
+if(HOME)S.push({home:1,t:'Keep MathZo handy 📲',x:HOME});
 let i=0;const T=$('tour'),sp=$('tspot'),cd=$('tcard');
 const onTab=t=>{const b=document.querySelector(`.tabs [data-tab="${t}"]`);if(b&&b.getAttribute('aria-selected')!=='true')setTab(t)};
-const place=()=>{const s=S[i];if(s.welcome)return;const e=s.el();if(!e)return;const r0=e.getBoundingClientRect(),p=8,cap=innerHeight*0.42;let h=Math.min(r0.height,cap);
+const place=()=>{const s=S[i];if(s.welcome||s.home)return;const e=s.el();if(!e)return;const r0=e.getBoundingClientRect(),p=8,cap=innerHeight*0.42;let h=Math.min(r0.height,cap);
   // a tall box (Next up) is cut at the end of the last whole exam that fits, never through one
   if(r0.height>cap){const ends=[...e.querySelectorAll('.ev')].map(x=>x.getBoundingClientRect().bottom-r0.top).filter(b=>b<=cap);if(ends.length)h=Math.max(...ends)}
   const r={top:r0.top,left:r0.left,width:r0.width,height:h};r.bottom=r.top+r.height;
@@ -1325,9 +1329,10 @@ const place=()=>{const s=S[i];if(s.welcome)return;const e=s.el();if(!e)return;co
  let top=r.bottom+p+12;if(top+ch>H-12)top=r.top-p-12-ch;if(top<12)top=Math.min(H-ch-12,r.bottom+p+12);
  cd.style.left=left+'px';cd.style.top=Math.max(12,top)+'px'};
 const show=n=>{i=n;document.body.classList.toggle('tour2',i===2);const s=S[i];
- if(s.welcome){T.classList.add('wel');$('tstep').textContent='';$('tt').textContent=s.t;$('ttx').textContent=s.x;$('tbk').hidden=true;$('tnx').textContent='Show me around';$('tskip').textContent='Not now';sp.style.cssText='top:50%;left:50%;width:0;height:0';cd.style.width=Math.min(380,innerWidth-32)+'px';cd.style.left=(innerWidth-cd.offsetWidth)/2+'px';cd.style.top=Math.max(16,(innerHeight-cd.offsetHeight)/2)+'px';requestAnimationFrame(()=>$('tnx').focus());return}
+ if(s.welcome){T.classList.remove('mid');$('tskip').hidden=false;T.classList.add('wel');$('tstep').textContent='';$('tt').textContent=s.t;$('ttx').textContent=s.x;$('tbk').hidden=true;$('tnx').textContent='Show me around';$('tskip').textContent='Not now';sp.style.cssText='top:50%;left:50%;width:0;height:0';cd.style.width=Math.min(380,innerWidth-32)+'px';cd.style.left=(innerWidth-cd.offsetWidth)/2+'px';cd.style.top=Math.max(16,(innerHeight-cd.offsetHeight)/2)+'px';requestAnimationFrame(()=>$('tnx').focus());return}
+ if(s.home){T.classList.remove('wel');T.classList.add('mid');$('tskip').hidden=true;$('tstep').textContent=`${i} of ${S.length-1}`;$('tt').textContent=s.t;$('ttx').textContent=s.x;$('tbk').hidden=false;$('tnx').textContent='Got it';sp.style.cssText='top:50%;left:50%;width:0;height:0';cd.style.width=Math.min(360,innerWidth-32)+'px';cd.style.left=(innerWidth-cd.offsetWidth)/2+'px';cd.style.top=Math.max(16,(innerHeight-cd.offsetHeight)/2)+'px';requestAnimationFrame(()=>$('tnx').focus());return}
  if(s.tab)onTab(s.tab);
- T.classList.remove('wel');$('tskip').textContent='Skip tour';const e=s.el();if(!e){if(i<S.length-1)return show(i+1);return end()}
+ T.classList.remove('wel','mid');$('tskip').hidden=false;$('tskip').textContent='Skip tour';const e=s.el();if(!e){if(i<S.length-1)return show(i+1);return end()}
  $('tstep').textContent=`${i} of ${S.length-1}`;$('tt').textContent=s.t;$('ttx').textContent=s.x;
  $('tbk').hidden=i<=1;$('tnx').textContent=i===S.length-1?'Got it':'Next';
  const r=e.getBoundingClientRect(),bar=document.querySelector('main.lst .bar');const stuck=bar&&e!==bar&&!bar.contains(e)&&e.closest('main.lst')?bar.offsetHeight:0;
