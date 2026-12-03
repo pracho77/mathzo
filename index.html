@@ -613,7 +613,7 @@ body:not(.t-comp) .chd{display:none!important}
 .cweb{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 14px;border-radius:999px;background:#fff;border:1.5px solid #a9b8d4;color:var(--navy)!important;text-decoration:none;font-size:13px;font-weight:600}
 .cweb svg{width:15px;height:15px}
 .cdx{margin-top:4px}
-.cdx .fl dd .clink,.cdx .clink{background:none;border:0;padding:0;font:inherit;color:var(--navy);text-decoration:underline;text-decoration-color:#a9b8d4;text-underline-offset:3px;cursor:pointer}
+.cdx .fl dd .clink,.cdx .clink,.awx .clink{background:none;border:0;padding:0;font:inherit;color:var(--navy);text-decoration:underline;text-decoration-color:#a9b8d4;text-underline-offset:3px;cursor:pointer}
 .cdx .tpx{margin:0;font-size:15px}
 .cnote{margin:20px 0 0;font-size:13px;color:var(--mute)}
 /* Suggest and the grade picker stay quiet: soft outline, so the listings get the attention */
@@ -960,7 +960,8 @@ function detail(k){
   const cnt={};RB.forEach(([b])=>(b.best||[]).forEach(y=>{if(nmAll.includes(y.toLowerCase()))cnt[y]=(cnt[y]||0)+1}));const topEx=Object.keys(cnt).join('|');
   const rr=RB.length?`<div class="rr"><b>Recommended reading</b><ul class="rrl">${RB.slice(0,3).map(([b,i])=>`<li><a href="#b${i}">${esc(b.t)}</a>${b.start?' <span class="rrs">Start here</span>':''}</li>`).join('')}</ul>${RB.length>3?`<button type="button" class="rrm" data-rex="${esc(topEx)}">See all ${RB.length} books →</button>`:''}</div>`:'';
   const ppx=pl.length||rr?`<section class="blk ppx"${subs.length?'':' data-papers'}><h3 class="dh">${ic('pp')}${pl.length?'Past papers &amp; reading':'Recommended reading'}</h3>${pl.length?`<div class="pl">${pl.join('')}</div>`+rr:rr.replace('<b>Recommended reading</b>','')}</section>`:'';
-  const aw=x?`<section class="blk awx"><h3 class="dh">${TROPHY}Next steps &amp; awards</h3><dl>${x.lvl?`<div><dt>Difficulty</dt><dd><span class="lvl">${esc(x.lvl)}</span></dd></div>`:''}${x.lead?`<div><dt>Leads to</dt><dd>${esc(x.lead)}</dd></div>`:''}<div><dt>Awards</dt><dd>${x.aw?esc(x.aw):'<span class="mute">Not clearly published - check the official website</span>'}</dd></div></dl></section>`:'';
+  const cl=(D.camps||[]).filter(r=>link(r)&&campComps(r).some(o=>o.k===k)).map(r=>goLink(r)+esc(cname(r)[0])+'</button>').join('<br>');
+  const aw=x?`<section class="blk awx"><h3 class="dh">${TROPHY}Next steps &amp; awards</h3><dl>${x.lvl?`<div><dt>Difficulty</dt><dd><span class="lvl">${esc(x.lvl)}</span></dd></div>`:''}${x.lead?`<div><dt>Leads to</dt><dd>${esc(x.lead)}</dd></div>`:''}${cl?`<div><dt>Linked camp</dt><dd>${cl}</dd></div>`:''}<div><dt>Awards</dt><dd>${x.aw?esc(x.aw):'<span class="mute">Not clearly published - check the official website</span>'}</dd></div></dl></section>`:'';
 
   /* 8 one column of full-width blocks; on wide screens awards and reading sit side by side at equal height */
   const pair=aw&&ppx?`<div class="dpair">${aw}${ppx}</div>`:aw+ppx;
@@ -1064,6 +1065,9 @@ function makeLinks(){LINKS={};SLUG=new Map();
   const add=(kind,item,name)=>{let s=slug(name);if(!s)return;if(LINKS[s]||['camps','books','res'].includes(s))s=kind+'-'+s;if(!LINKS[s]){LINKS[s]={kind,item};SLUG.set(item,s)}};
   C.forEach(k=>add('exam',k,splitName(k.name)[0]));(D.camps||[]).forEach(r=>add('camp',r,cname(r)[0]));(D.books||[]).forEach(b=>add('book',b,b.t))}
 const link=x=>SLUG.has(x)?'#'+SLUG.get(x):'';
+// a camp's "Linked competition" cell (e.g. "RMO / INMO"): each name, with the competition that has it as its name or a level name (whole word)
+const campComps=r=>(r[12]||'').split('/').map(t=>t.trim()).filter(Boolean).map(t=>({t,k:C.find(k=>[k.name,...k.subs.map(s=>s[0])].some(n=>new RegExp('\\b'+t.replace(/\W/g,'\\$&')+'\\b','i').test(n)))}));
+const goLink=x=>`<button type="button" class="clink" data-go="${link(x)}">`;
 /* only one web address per message (ours): the claude.ai phone app warns about links that carry other addresses */
 // the #part opens that tab
 const foot=(h='')=>'\n\nShared from *MathZo* 👉 '+SHARE_URL+h;
@@ -1214,7 +1218,7 @@ function campDetail(r,c){
   else{const py=(c.pv||c.pk||{}).y||(c.cs?c.cs.getFullYear():'');const pa=c.pk?c.pk.v:c.ap?c.K:'',pj=c.pv?c.pv.v:c.cs?c.J:'';
     kd=py?`<details class="pd"><summary>${c.nx} dates not announced yet<span class="pdl"> · show ${py} dates</span></summary>${tb(String(py),pa?`<span class="gone">${esc(pa)}</span>`:'<span class="na">Not given</span>',pj?`<span class="gone">${esc(pj)}</span>`:'<span class="na">Not given</span>','')}</details>`:`<p class="note">${c.nx} dates not announced yet</p>`}
   kd=`<section class="blk"><h3 class="dh">${ic('dates')}Key dates</h3>${kd}</section>`;
-  const lc=r[12]?r[12].split('/').map(x=>x.trim()).filter(Boolean).map(x=>`<button type="button" class="clink" data-comp="${esc(x)}">${esc(x)}</button>`).join(' / '):'';
+  const lc=campComps(r).map(({t,k})=>k&&link(k)?goLink(k)+esc(t)+'</button>':esc(t)).join(' / ');
   const aw=`<section class="blk awx"><h3 class="dh">${TROPHY}What you'll learn</h3><dl>${!NG(r[17])?`<div><dt>Level</dt><dd><span class="lvl">${esc(r[17])}</span></dd></div>`:''}<div><dt>Focus</dt><dd>${esc(r[15])}</dd></div>${!NG(r[16])?`<div><dt>Topics</dt><dd>${esc(r[16])}</dd></div>`:''}${!NG(r[18])?`<div><dt>Why go</dt><dd>${esc(r[18])}</dd></div>`:''}</dl></section>`;
   const pp=!NG(r[19])||lc?`<section class="blk ppx"><h3 class="dh">${ic('pp')}Getting in</h3><dl class="fl" style="display:grid;gap:8px">${lc?`<div><dt>Linked competition</dt><dd>${lc}</dd></div>`:''}${!NG(r[19])?`<div><dt>Past application problems</dt><dd>${esc(r[19])}</dd></div>`:''}<div><dt>How to get in</dt><dd>${esc(r[11])}</dd></div></dl></section>`:'';
   const rm=!NG(r[20])?`<section class="blk rm"><span class="ic" aria-hidden="true">i</span><div><p>${esc(r[20])}</p></div></section>`:'';
@@ -1245,6 +1249,8 @@ document.querySelector('.tabs').addEventListener('keydown',e=>{if(e.key!=='Arrow
 /* jump (no smooth scroll) to what a link names; done twice because covers and fonts loading after the first jump move the page */
 const jump=(find,top)=>[150,700].forEach(ms=>setTimeout(()=>{const n=find();if(n)scrollTo({top:top(n),behavior:'instant'})},ms));
 /* open the tab, exam, camp or book that the address after # names */
+// camp <-> competition links: open the exact item, like a #link
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;e.preventDefault();e.stopPropagation();try{history.replaceState(null,'',g.dataset.go)}catch(_){}goHash()},true);
 function goHash(){const h=decodeURIComponent(location.hash.slice(1)),x=LINKS[h];
   // mathzo.com/#tour opens the guided tour (for links sent to new visitors); the #tour is then dropped so a reload doesn't reopen it
   if(h==='tour'){try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}if(window.malogicTour)window.malogicTour();return}
@@ -1256,8 +1262,7 @@ function goHash(){const h=decodeURIComponent(location.hash.slice(1)),x=LINKS[h];
   else{setTab('res');RT='All';RG='';RE='';resources();const i=D.books.indexOf(x.item);jump(()=>{const n=$('b'+i);if(n)n.classList.add('hit');return n},n=>n.getBoundingClientRect().top+scrollY-innerHeight/3)}
   try{history.replaceState(null,'','#'+h)}catch(_){}}
 const cOpen=i=>{CO=CO===i?-1:i;camps();const n=document.querySelector(`.cc[data-ci="${i}"]`);if(n)n.scrollIntoView({behavior:'smooth',block:CO===i?'start':'nearest'})};
-$('cgrid').addEventListener('click',e=>{const lc=e.target.closest('[data-comp]');if(lc){setTab('comp');$('q').value=lc.dataset.comp;list();const m=document.querySelector('main.lst');scrollTo({top:m.getBoundingClientRect().top+scrollY,behavior:'smooth'});return}
-  const x=e.target.closest('[data-cclose]');if(x){cOpen(+x.dataset.cclose);return}
+$('cgrid').addEventListener('click',e=>{const x=e.target.closest('[data-cclose]');if(x){cOpen(+x.dataset.cclose);return}
   if(e.target.closest('a,summary,details,[data-sh]'))return;const c=e.target.closest('.cc');if(!c||c.classList.contains('on'))return;cOpen(+c.dataset.ci)});
 $('cgrid').addEventListener('keydown',e=>{const c=e.target.closest('.cc');if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();cOpen(+c.dataset.ci)}});
 $('cgr').innerHTML='<option value="">All grades</option>'+Array.from({length:12},(_,i)=>`<option value="${i+1}">Grade ${i+1}</option>`).join('');
