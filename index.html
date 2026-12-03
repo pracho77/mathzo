@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="MathZo">
 <meta property="og:url" content="https://mathzo.com/">
 <meta property="og:title" content="MathZo - Trusted Maths Olympiads, Contests &amp; Camps by Grade">
-<meta property="og:description" content="Maths olympiads, contests, camps and books for students, by grade: dates, fees, registration deadlines and past papers.">
+<meta property="og:description" content="Dates, deadlines, fees &amp; past papers for every maths olympiad, contest and camp.">
 <meta property="og:image" content="https://mathzo.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -1055,7 +1055,7 @@ function resources(){
 /* sharing: links can't open the page at one exam (claude.ai drops anything added to the link),
    so each share is a full message with the details, ending with the page link */
 const SHARE_URL='https://mathzo.com';
-const SHARE_TXT='🏆 *MathZo*: Trusted Maths Olympiads, Contests & Camps by Grade\n📅 Dates, fees, past papers, maths camps & hand-picked books\n\nFind your next challenge on MathZo:\n👉 '+SHARE_URL;
+const SHARE_TXT='🏆 Found a useful site for maths olympiads & camps: *MathZo*\n📅 See what\'s coming up for your child\'s grade, and never miss a deadline\n👉 '+SHARE_URL;
 const SHI='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.9l7.6-4.3M8.2 13.1l7.6 4.3"/></svg>';
 /* text = a labelled pill ("Share"); without it, a round icon */
 const shBtn=(kind,id,label,text)=>`<button type="button" class="${text?'shc':'shi'}" data-sh="${kind}" data-id="${esc(id)}" aria-label="${esc(label)}" title="${esc(label)}">${SHI}${text?esc(text):''}</button>`;
@@ -1069,7 +1069,7 @@ function makeLinks(){LINKS={};SLUG=new Map();
 const link=x=>SLUG.has(x)?'#'+SLUG.get(x):'';
 /* only one web address per message (ours): the claude.ai phone app warns about links that carry other addresses */
 // the #part opens that tab
-const foot=(h='')=>'\n\nShared from *MathZo*: Trusted Maths Olympiads, Contests & Camps by Grade\n👉 '+SHARE_URL+h;
+const foot=(h='')=>'\n\nShared from *MathZo* 👉 '+SHARE_URL+h;
 const FOOT=foot();
 function exMsg(k){
   const[t1,t2]=splitName(k.name),x=XT(k)||{},L=[`🏆 *${t1}*`+(t2?` (${t2})`:''),''];
