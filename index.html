@@ -1117,7 +1117,7 @@ function gradeMsg(v){
   const up=C.filter(k=>fits(k.g)).map(k=>({k,e:k.fut.find(e=>e.kind!=='reg'&&fits(e.g))})).filter(o=>o.e).sort((a,b)=>Math.max(a.e.start,T)-Math.max(b.e.start,T)||a.e.start-b.e.start);
   const L=[`🏆 *Maths competitions for ${g===0?'KG':g===13?'undergraduate':'Grade '+g} students*`];
   if(up.length){L.push('','📅 *Coming up*');up.forEach(({k,e})=>{const r=k.fut.find(y=>y.kind==='reg'&&fits(y.g)&&y.start<=e.end);
-    L.push(`• ${splitName(k.name)[0]}${e.who?' ('+e.who+')':''}: ${fd(e)}`+[kFee(k),r?'register by '+fd(r):''].filter(nice).map(y=>' · '+y).join(''))})}
+    L.push(`• ${splitName(k.name)[0]}${e.who?' ('+e.who+')':''}: ${fd(e)}`+[r?'register by '+fd(r):''].filter(nice).map(y=>' · '+y).join(''))})}
   const tba=C.filter(k=>fits(k.g)&&k.state==='passed'&&!up.some(o=>o.k===k)).map(k=>splitName(k.name)[0]).sort();
   if(tba.length)L.push('','🗓️ Dates not announced yet: '+tba.join(', '));
   const bk=(D.books||[]).filter(b=>b.start&&(r=>r&&g>=r[0]&&g<=r[1])(bgr(b)));
