@@ -356,7 +356,8 @@ main.lst>.wrap{padding:0;width:calc(100% - 2*max(5vw,16px))}
 .tour[hidden]{display:none}
 .tspot{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(20,30,50,.55);outline:3px solid #f2c46d;transition:all .25s ease;pointer-events:none}
 .tcard{position:fixed;background:#fff;border-radius:14px;padding:16px 18px 14px;box-shadow:0 14px 40px rgba(20,30,50,.3);background-image:linear-gradient(#eef2f9 1px,transparent 1px),linear-gradient(90deg,#eef2f9 1px,transparent 1px);background-size:16px 16px}
-.tstep{margin:0 0 4px;font:600 12px var(--body);color:var(--orange);letter-spacing:.04em}
+.tstep{font:500 14px var(--body);color:var(--mute);white-space:nowrap}.tnav span{align-items:center}.tskip[hidden]{display:none}
+.tlogo{height:24px;width:auto;vertical-align:-5px;margin-left:2px}
 .tcard h3{margin:0 0 6px;font:700 18px var(--disp);color:var(--navy)}
 .tcard p#ttx{margin:0 0 14px;font-size:14.5px;line-height:1.5;color:var(--ink)}
 .tnav{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -371,11 +372,7 @@ body.tour2 .bar .reslink{visibility:hidden}
 .ppx a:hover{background:var(--greensoft)!important;border-color:var(--green)!important}
 .ppx a .ico{stroke:var(--green)!important}
 /* tour welcome */
-.tour.wel .tspot,.tour.mid .tspot{box-shadow:0 0 0 9999px rgba(20,30,50,.55);outline:0}
-.tour.wel .tcard{text-align:center;padding:24px 22px 18px}
-.tour.wel .tcard h3{font-size:22px;margin-bottom:8px}
-.tour.wel .tnav{flex-direction:column-reverse;gap:10px}
-.tour.wel .tnav span{width:100%}.tour.wel .tnx{width:100%;min-height:44px;font-size:15px}
+.tour.mid .tspot{box-shadow:0 0 0 9999px rgba(20,30,50,.55);outline:0}
 .tour .tcard{animation:tin .25s ease}@keyframes tin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 /* 3 lighter share grid */
 .shp{background-color:#fbfcfe!important;background-image:linear-gradient(rgba(214,224,240,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(214,224,240,.35) 1px,transparent 1px)!important;border-color:#e3e9f3!important}
@@ -699,7 +696,7 @@ body:not(.t-comp) .chd{display:none!important}
   <p class="disc">Disclaimer: This is a voluntary effort to help students. Details &amp; dates change every year &amp; may be out of date, so always confirm on the official website before registering. We can't be held responsible for any errors.</p>
 </div></footer>
 
-<div class="tour" id="tour" hidden><div class="tspot" id="tspot"></div><div class="tcard" id="tcard" role="dialog" aria-modal="true" aria-labelledby="tt"><p class="tstep" id="tstep"></p><h3 id="tt"></h3><p id="ttx"></p><div class="tnav"><button type="button" class="tskip" id="tskip">Skip tour</button><span><button type="button" class="tbk" id="tbk">Back</button><button type="button" class="tnx" id="tnx">Next</button></span></div></div></div>
+<div class="tour" id="tour" hidden><div class="tspot" id="tspot"></div><div class="tcard" id="tcard" role="dialog" aria-modal="true" aria-labelledby="tt"><h3 id="tt"></h3><p id="ttx"></p><div class="tnav"><span class="tstep" id="tstep"></span><span><button type="button" class="tskip" id="tskip">Skip</button><button type="button" class="tbk" id="tbk">Back</button><button type="button" class="tnx" id="tnx">Next</button></span></div></div></div>
 <button class="totop" id="totop" type="button" aria-label="Back to top" title="Back to top" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <div class="fb" id="fb" role="dialog" aria-modal="true" aria-labelledby="fbh"><form class="fbp" id="fbf">
   <h2 id="fbh">Suggest or correct</h2>
@@ -1328,13 +1325,15 @@ const place=()=>{const s=S[i];if(s.welcome||s.home)return;const e=s.el();if(!e)r
  let left=Math.min(Math.max(12,r.left),W-cw-12);const ch=cd.offsetHeight;
  let top=r.bottom+p+12;if(top+ch>H-12)top=r.top-p-12-ch;if(top<12)top=Math.min(H-ch-12,r.bottom+p+12);
  cd.style.left=left+'px';cd.style.top=Math.max(12,top)+'px'};
+const last=()=>i===S.length-1,count=()=>{$('tstep').textContent=`${i+1} of ${S.length}`};
+const centre=()=>{T.classList.add('mid');sp.style.cssText='top:50%;left:50%;width:0;height:0';cd.style.width=Math.min(380,innerWidth-32)+'px';cd.style.left=(innerWidth-cd.offsetWidth)/2+'px';cd.style.top=Math.max(16,(innerHeight-cd.offsetHeight)/2)+'px';requestAnimationFrame(()=>$('tnx').focus())};
 const show=n=>{i=n;document.body.classList.toggle('tour2',i===2);const s=S[i];
- if(s.welcome){T.classList.remove('mid');$('tskip').hidden=false;T.classList.add('wel');$('tstep').textContent='';$('tt').textContent=s.t;$('ttx').textContent=s.x;$('tbk').hidden=true;$('tnx').textContent='Show me around';$('tskip').textContent='Not now';sp.style.cssText='top:50%;left:50%;width:0;height:0';cd.style.width=Math.min(380,innerWidth-32)+'px';cd.style.left=(innerWidth-cd.offsetWidth)/2+'px';cd.style.top=Math.max(16,(innerHeight-cd.offsetHeight)/2)+'px';requestAnimationFrame(()=>$('tnx').focus());return}
- if(s.home){T.classList.remove('wel');T.classList.add('mid');$('tskip').hidden=true;$('tstep').textContent=`${i} of ${S.length-1}`;$('tt').textContent=s.t;$('ttx').textContent=s.x;$('tbk').hidden=false;$('tnx').textContent='Got it';sp.style.cssText='top:50%;left:50%;width:0;height:0';cd.style.width=Math.min(360,innerWidth-32)+'px';cd.style.left=(innerWidth-cd.offsetWidth)/2+'px';cd.style.top=Math.max(16,(innerHeight-cd.offsetHeight)/2)+'px';requestAnimationFrame(()=>$('tnx').focus());return}
+ if(s.welcome){$('tt').innerHTML='Welcome to <img class="tlogo" src="mathzo-logo.png" alt="MathZo">';$('ttx').textContent=s.x;count();$('tbk').hidden=true;$('tskip').hidden=false;$('tnx').textContent='Start';centre();return}
+ if(s.home){$('tt').textContent=s.t;$('ttx').textContent=s.x;count();$('tbk').hidden=false;$('tskip').hidden=true;$('tnx').textContent='Got it';centre();return}
  if(s.tab)onTab(s.tab);
- T.classList.remove('wel','mid');$('tskip').hidden=false;$('tskip').textContent='Skip tour';const e=s.el();if(!e){if(i<S.length-1)return show(i+1);return end()}
- $('tstep').textContent=`${i} of ${S.length-1}`;$('tt').textContent=s.t;$('ttx').textContent=s.x;
- $('tbk').hidden=i<=1;$('tnx').textContent=i===S.length-1?'Got it':'Next';
+ T.classList.remove('mid');const e=s.el();if(!e){if(i<S.length-1)return show(i+1);return end()}
+ count();$('tt').textContent=s.t;$('ttx').textContent=s.x;
+ $('tbk').hidden=i<1;$('tskip').hidden=last();$('tnx').textContent=last()?'Got it':'Next';
  const r=e.getBoundingClientRect(),bar=document.querySelector('main.lst .bar');const stuck=bar&&e!==bar&&!bar.contains(e)&&e.closest('main.lst')?bar.offsetHeight:0;
  const want=r.top+scrollY-Math.max(80,(innerHeight-Math.min(r.height,innerHeight*0.42))/3)-stuck;
  scrollTo({top:Math.max(0,want),behavior:'instant'});requestAnimationFrame(()=>{place();$('tnx').focus()})};
