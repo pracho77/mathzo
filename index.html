@@ -680,7 +680,7 @@ body:not(.t-comp) .chd{display:none!important}
   <div class="repw2"><button class="rep" type="button" data-fb="1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>Report error</button></div>
 </div></section>
 <section class="band res" id="res" data-panel="res" hidden><div class="wrap">
-  <div class="rh"><h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6.5A2.5 2.5 0 0 0 4 21.5 2.5 2.5 0 0 0 6.5 24H19"/><path d="M8 7h7"/></svg>Books &amp; websites</h2><span class="rha"><button type="button" class="shi" data-sh="sec" data-id="res" aria-label="Share this section" title="Share this section"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.9l7.6-4.3M8.2 13.1l7.6 4.3"/></svg></button><button class="btn red sug" type="button" data-fb="3"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Suggest</button></span><p class="rdesc">Hand-picked to build problem-solving skills beyond past papers.</p>
+  <div class="rh"><h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6.5A2.5 2.5 0 0 0 4 21.5 2.5 2.5 0 0 0 6.5 24H19"/><path d="M8 7h7"/></svg>Books &amp; sites</h2><span class="rha"><button type="button" class="shi" data-sh="sec" data-id="res" aria-label="Share this section" title="Share this section"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.9l7.6-4.3M8.2 13.1l7.6 4.3"/></svg></button><button class="btn red sug" type="button" data-fb="3"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Suggest</button></span><p class="rdesc">Hand-picked to build problem-solving skills beyond past papers.</p>
   <div class="ygw rgw"><label class="yg" for="rgr"><span>Your grade</span><select id="rgr"></select></label></div></div>
   <h3 class="rsub rbk"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>Books</h3>
   <button class="fxb pfb" type="button" aria-expanded="false" aria-controls="rtabs"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters<span class="pfn" id="rfn"></span></button>
@@ -1070,7 +1070,7 @@ function makeLinks(){LINKS={};SLUG=new Map();
 const link=x=>SLUG.has(x)?'#'+SLUG.get(x):'';
 // a camp's "Linked competition" cell (e.g. "RMO / INMO"): each name, with the competition that has it as its name or a level name (whole word)
 const campComps=r=>(r[12]||'').split('/').map(t=>t.trim()).filter(Boolean).map(t=>({t,k:C.find(k=>[k.name,...k.subs.map(s=>s[0])].some(n=>new RegExp('\\b'+t.replace(/\W/g,'\\$&')+'\\b','i').test(n)))}));
-const goLink=x=>`<button type="button" class="clink" data-go="${link(x)}">`;
+const goLink=x=>`<button type="button" class="clink" data-link="${link(x)}">`;
 /* only one web address per message (ours): the claude.ai phone app warns about links that carry other addresses */
 // the #part opens that tab
 const foot=(h='')=>'\n\nShared from *MathZo* 👉 '+SHARE_URL+h;
@@ -1116,7 +1116,7 @@ function bookMsg(b){
   if(at.length)L.push('','🔗 '+at.join(' & ')+(at.length>1?' links':' link')+' on *MathZo*');
   return L.join('\n')+foot(link(b)||'#books');
 }
-const siteMsg=s=>`🌐 *${s.n}*${s.g||s.k?'\n🎓 '+[s.g?'Grades '+s.g:'',s.k||''].filter(Boolean).join(' · '):''}${s.d?'\n\n'+s.d:''}\n\n🔗 Link on *MathZo*, under Books & websites`+foot('#books');
+const siteMsg=s=>`🌐 *${s.n}*${s.g||s.k?'\n🎓 '+[s.g?'Grades '+s.g:'',s.k||''].filter(Boolean).join(' · '):''}${s.d?'\n\n'+s.d:''}\n\n🔗 Link on *MathZo*, under Books & sites`+foot('#books');
 /* a grade's upcoming exams, soonest first, plus its "Start here" books */
 function gradeMsg(v){
   if(v==='')return SHARE_TXT;
@@ -1143,7 +1143,7 @@ function campMsg(r){
   return L.join('\n')+foot(link(r)||'#camps')}
 function secMsg(id){const nb=(D.books||[]).length,ns=(D.sites||[]).length,nc=(D.camps||[]).length;
   if(id==='camps')return['🧠 *Maths camps*\n🌍 '+nc+' camps in India & abroad, many free or fully funded, with dates, cost & how to get in\n\nSee them all on *MathZo*:\n👉 '+SHARE_URL+'#camps','Share Camps'];
-  if(id==='res')return['📚 *Maths olympiad books & websites*\n📖 '+nb+' hand-picked books & '+ns+' websites to prepare for maths contests & olympiads, by grade, exam & topic\n\nSee them all on *MathZo*:\n👉 '+SHARE_URL+'#books','Share Books & websites'];
+  if(id==='res')return['📚 *Maths olympiad books & websites*\n📖 '+nb+' hand-picked books & '+ns+' websites to prepare for maths contests & olympiads, by grade, exam & topic\n\nSee them all on *MathZo*:\n👉 '+SHARE_URL+'#books','Share Books & sites'];
   return['🏆 *Maths competitions*\n📅 '+C.length+' competitions with dates, fees & past papers, by grade\n\nSee them all on *MathZo*:\n👉 '+SHARE_URL,'Share Competitions']}
 function shareMsg(kind,id){
   if(kind==='exam'){const k=C.find(y=>y.name===id);return k&&[exMsg(k),'Share '+splitName(k.name)[0]]}
@@ -1252,8 +1252,8 @@ document.querySelector('.tabs').addEventListener('keydown',e=>{if(e.key!=='Arrow
 /* jump (no smooth scroll) to what a link names; done twice because covers and fonts loading after the first jump move the page */
 const jump=(find,top)=>[150,700].forEach(ms=>setTimeout(()=>{const n=find();if(n)scrollTo({top:top(n),behavior:'instant'})},ms));
 /* open the tab, exam, camp or book that the address after # names */
-// camp <-> competition links: open the exact item, like a #link
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;e.preventDefault();e.stopPropagation();try{history.replaceState(null,'',g.dataset.go)}catch(_){}goHash()},true);
+// camp <-> competition links: open the exact item, like a #link (data-link, not data-go: Next up uses data-go)
+document.addEventListener('click',e=>{const g=e.target.closest('[data-link]');if(!g)return;e.preventDefault();e.stopPropagation();try{history.replaceState(null,'',g.dataset.link)}catch(_){}goHash()},true);
 function goHash(){const h=decodeURIComponent(location.hash.slice(1)),x=LINKS[h];
   // mathzo.com/#tour opens the guided tour (for links sent to new visitors); the #tour is then dropped so a reload doesn't reopen it
   if(h==='tour'){try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}if(window.malogicTour)window.malogicTour();return}
@@ -1311,14 +1311,14 @@ const pick=(btn,box)=>innerWidth<=720?document.querySelector(btn):document.query
 const ua=navigator.userAgent,HOME=/iPhone|iPad/.test(ua)?'Tap Share, then "View More", then "Add to Home Screen". MathZo will sit on your phone like an app, one tap away.':/Android/.test(ua)?'In Chrome, tap the ⋮ menu, then "Add to Home screen" (or "Install app"). MathZo will sit on your phone like an app, one tap away.':'';
 const S=[
  {welcome:1,t:'Welcome to MathZo 👋',x:'Maths competitions, camps & hand-picked books, with dates, fees & past papers, by grade. Take a quick tour?'},
- {tab:'comp',el:()=>document.querySelector('.board'),t:'Next up',x:'Upcoming exam dates, soonest first, with how many days are left. Pick your grade to see only what you can take.'},
+ {tab:'comp',el:()=>document.querySelector('.board'),t:'Next up',x:'Upcoming exam dates, soonest first, with how many days are left. Pick your grade to see only what you can take, and tap any exam for its details.'},
  {tab:'comp',el:()=>document.querySelector('main.lst .bar'),t:'Find the right competition',x:'Search, or use the filters for grade, online or offline, free & open registration.'},
  {tab:'comp',el:()=>document.querySelector('tr.row'),t:'Tap a competition',x:'See dates, fee, exam format, levels, past papers, awards & where it leads.'},
- {el:()=>document.querySelector('.tabsw'),t:'Three sections',x:'Competitions, Camps, and Books & websites. Tap a tab to switch.'},
+ {el:()=>document.querySelector('.tabsw'),t:'More than competitions',x:'Tap a tab for maths camps in India & abroad, and hand-picked books & sites.'},
  {tab:'camps',el:()=>document.querySelector('#cgrid .cc'),t:'Camps',x:'Maths camps in India & abroad, with dates coming up first. Filter by grade, India or abroad, online or free. Tap a camp for where, when, cost & how to get in.'},
- {tab:'res',el:()=>pick('#res .pfb','#rtabs'),t:'Books & websites',x:'Hand-picked books by grade, exam & topic (start with "Start here"), then free practice websites.'},
+ {tab:'res',el:()=>pick('#res .pfb','#rtabs'),t:'Books & sites',x:'Hand-picked books by grade, exam & topic (start with "Start here"), then free sites, videos & apps.'},
  {tab:'res',el:()=>document.querySelector('#res .rh .sug'),t:'Help us improve',x:'Suggest a competition, camp, book or website we have missed. Spotted a mistake? Use "Report error" at the end of each section. Your message opens in WhatsApp.'},
- {tab:'comp',el:()=>document.querySelector('.ygw .shi'),t:'Share just one thing',x:"Use the share icon to send one section, or one exam, camp, book or website. This one sends your grade's list."},
+ {tab:'comp',el:()=>document.querySelector('.ygw .shi'),t:'Share what helps',x:"Every share icon sends something on WhatsApp: your grade's list (like this one), a whole section, or a single exam, camp, book or site."},
  {el:()=>document.getElementById('shb'),t:'Share MathZo',x:'Send the whole site to friends, parents & teachers on WhatsApp, or copy the message.'}
 ];
 if(HOME)S.push({home:1,t:'Keep MathZo handy 📲',x:HOME});
