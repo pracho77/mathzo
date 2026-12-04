@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-04",
  "formUrl": "",
  "headers": [
   "Exam Name",
@@ -2287,52 +2287,127 @@
   {
    "n": "Art of Problem Solving",
    "u": "https://artofproblemsolving.com/",
-   "d": "Olympiad problems, wiki, forums, courses & Alcumus free practice"
+   "d": "Olympiad problems, wiki, forums, courses & Alcumus free practice",
+   "g": "5-12"
   },
   {
    "n": "Brilliant",
    "u": "https://brilliant.org/",
-   "d": "Interactive lessons in maths & logic"
+   "d": "Interactive lessons in maths & logic",
+   "g": "6-12"
   },
   {
    "n": "Julia Robinson Math Festival",
    "u": "https://www.jrmf.org/",
-   "d": "Hands-on puzzle & game activities"
+   "d": "Hands-on puzzle & game activities",
+   "g": "1-8"
   },
   {
    "n": "MathPickle",
    "u": "https://mathpickle.com/",
-   "d": "Puzzles & games sorted by grade"
+   "d": "Puzzles & games sorted by grade",
+   "g": "KG-8"
   },
   {
    "n": "Mind Your Decisions",
    "u": "http://mindyourdecisions.com/",
-   "d": "Puzzle videos with clear solutions"
+   "d": "Puzzle videos with clear solutions",
+   "g": "8-12",
+   "k": "Video"
   },
   {
    "n": "Numberphile",
    "u": "https://www.numberphile.com/",
-   "d": "Short videos on beautiful maths ideas"
+   "d": "Short videos on beautiful maths ideas",
+   "g": "7-12",
+   "k": "Video"
   },
   {
    "n": "NRICH",
    "u": "https://nrich.maths.org/",
-   "d": "Rich problems by age, from Cambridge"
+   "d": "Rich problems by age, from Cambridge",
+   "g": "KG-12"
   },
   {
    "n": "CEMC Problem of the Week",
    "u": "https://cemc.uwaterloo.ca/resources/potw",
-   "d": "Free weekly problems for every grade, from Waterloo"
+   "d": "Free weekly problems for every grade, from Waterloo",
+   "g": "3-12"
   },
   {
    "n": "Evan Chen's olympiad handouts",
    "u": "https://web.evanchen.cc/olympiad.html",
-   "d": "Free, top-quality notes for advanced students"
+   "d": "Free, top-quality notes for advanced students",
+   "g": "9-12"
   },
   {
    "n": "3Blue1Brown",
    "u": "https://www.3blue1brown.com/",
-   "d": "Visual explanations of beautiful maths ideas"
+   "d": "Visual explanations of beautiful maths ideas",
+   "g": "9-12",
+   "k": "Video"
+  },
+  {
+   "n": "KrazyDad",
+   "u": "https://krazydad.com/",
+   "d": "Free puzzles to play online or print: Sudoku, Kakuro, mazes & more",
+   "g": "1-12",
+   "add": "2026-12-04"
+  },
+  {
+   "n": "Khan Academy Kids",
+   "u": "https://www.khanacademy.org/kids",
+   "d": "Free app for ages 2-8, no ads: maths through stories & games",
+   "g": "KG-2",
+   "k": "App",
+   "add": "2026-12-04"
+  },
+  {
+   "n": "SolveMe Mobiles",
+   "u": "https://solveme.edc.org/mobiles/",
+   "d": "Balance puzzles that sneak in algebra; best on a tablet or laptop",
+   "g": "2-8",
+   "add": "2026-12-04"
+  },
+  {
+   "n": "Numberblocks",
+   "u": "https://www.youtube.com/@Numberblocks",
+   "d": "BBC videos that bring counting, adding & place value to life",
+   "g": "KG-1",
+   "k": "Video",
+   "add": "2026-12-04"
+  },
+  {
+   "n": "Math Antics",
+   "u": "https://www.youtube.com/@mathantics",
+   "d": "Clear, calm lessons on fractions, decimals & other basics",
+   "g": "2-7",
+   "k": "Video",
+   "add": "2026-12-04"
+  },
+  {
+   "n": "Eddie Woo",
+   "u": "https://www.youtube.com/@misterwootube",
+   "d": "A Sydney teacher who makes school maths exciting",
+   "g": "6-12",
+   "k": "Video",
+   "add": "2026-12-04"
+  },
+  {
+   "n": "Stand-up Maths",
+   "u": "https://www.youtube.com/@standupmaths",
+   "d": "Matt Parker's funny, curious maths investigations",
+   "g": "7-12",
+   "k": "Video",
+   "add": "2026-12-04"
+  },
+  {
+   "n": "Mathologer",
+   "u": "https://www.youtube.com/@Mathologer",
+   "d": "Deep, beautiful proofs explained step by step",
+   "g": "9-12",
+   "k": "Video",
+   "add": "2026-12-04"
   }
  ],
  "extra": {

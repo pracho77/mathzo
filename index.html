@@ -205,7 +205,7 @@ footer p{margin:0 0 6px}
 .rsub{margin:28px 0 12px;font:700 18px var(--disp);color:var(--navy)}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
 .st2{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;color:var(--ink)}
-.st2 b{display:block;color:var(--navy);font:600 15px var(--disp)}.st2 span{font-size:13px;color:var(--mute)}.st2 i{font-style:normal;font-size:12px;color:var(--orange)}
+.st2 b{display:block;color:var(--navy);font:600 15px var(--disp)}.st2 span{font-size:13px;color:var(--mute)}.st2 i{font-style:normal;font-size:12px;color:var(--orange)}.st2 .sk{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:#eef1f7;color:var(--navy);font:500 12px/1.6 var(--body);font-style:normal;vertical-align:2px}
 .rr{margin:12px 0 0;padding-top:10px;border-top:1px dashed #c6d1e6;font-size:14px;color:var(--navy)}
 .rr b{font-weight:600;margin-right:6px}.ppx .rr a{display:inline!important;background:none!important;color:var(--navy)!important;min-height:0!important;padding:0!important;border:0!important;border-radius:0!important;font-size:14px}.rr a{color:var(--navy);text-decoration:underline;text-decoration-color:#a9b8d4;text-underline-offset:3px}
 @media(max-width:720px){.reslink{margin-left:0}.rh h2{font-size:22px}}
@@ -986,7 +986,7 @@ function list(){
 const save=()=>{try{localStorage.setItem('mlc2',JSON.stringify({F,gr:$('gr').value,so:$('so').value}))}catch(e){}};
 $('q').addEventListener('input',list);
 /* one grade for the whole page: Next up, the list and the books all follow it */
-function setGrade(v){$('gr').value=$('gr2').value=v;RG=v&&+v>=1&&+v<=13?v:'';save();if(C.length){board();list();resources()}}
+function setGrade(v){$('gr').value=$('gr2').value=v;RG=v!==''&&+v>=0&&+v<=13?v:'';save();if(C.length){board();list();resources()}}
 $('gr').addEventListener('change',e=>setGrade(e.target.value));$('gr2').addEventListener('change',e=>setGrade(e.target.value));
 $('so').addEventListener('change',()=>{save();list();updateFx()});
 document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{F[b.dataset.f]=!F[b.dataset.f];b.setAttribute('aria-pressed',F[b.dataset.f]);save();list();updateFx()}));
@@ -1040,15 +1040,17 @@ function cover(b){const id=(String(b.amz||'').match(/\/dp\/([0-9A-Z]{10})/)||[])
 function cvBad(i){i.parentElement.classList.add('no');i.remove()}
 function cvOk(i){if(i.naturalWidth<10)return cvBad(i);i.parentElement.classList.add('has')}
 function bookLinks(b){const a=amzLinks(b.amz).replace(/^<p class="amz">|<\/p>$/g,'');const x=[rating(b),b.free?`<a class="fr" href="${esc(b.free)}" target="_blank" rel="noopener">Free official PDF ↗</a>`:'',a,!a&&b.web?`<a href="${esc(b.web)}" target="_blank" rel="noopener">Publisher site ↗</a>`:''].join('');return x?`<p class="amz">${x}</p>`:''}
+const SK={Video:'▶ ',App:'📱 '};
 function resources(){
   const B=D.books||[],S=D.sites||[];if(!B.length&&!S.length){$('res').hidden=true;return}
   const ts=new Set(B.map(b=>b.topic));const tops=['All',...TORD.filter(t=>ts.has(t)),...[...ts].filter(t=>!TORD.includes(t)&&!THIDE.includes(t))];
-  const ug=B.some(b=>(r=>r&&r[1]>=13)(bgr(b)));const EX=[...new Set(B.flatMap(b=>b.best||[]))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
-  $('rtabs').innerHTML=`<div class="rsel"><select id="rgr" aria-label="Grade for resources"><option value="">All grades</option>${Array.from({length:12},(_,i)=>`<option value="${i+1}"${String(i+1)===RG?' selected':''}>Grade ${i+1}</option>`).join('')}${ug?`<option value="13"${RG==='13'?' selected':''}>Undergrad</option>`:''}</select><select id="rex" aria-label="Exam for resources"><option value="">All exams</option>${RE.includes('|')?`<option value="${esc(RE)}" selected>${esc(RE.split('|').join(', '))}</option>`:''}${EX.map(x=>`<option${x===RE?' selected':''}>${esc(x)}</option>`).join('')}</select></div>`+tops.map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="${t===RT}">${t==='All'?'All topics':esc(t)}</button>`).join('');
+  const ug=[...B,...S].some(b=>(r=>r&&r[1]>=13)(bgr(b))),kg=[...B,...S].some(b=>(r=>r&&r[0]===0)(bgr(b)));const EX=[...new Set(B.flatMap(b=>b.best||[]))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+  $('rtabs').innerHTML=`<div class="rsel"><select id="rgr" aria-label="Grade for resources"><option value="">All grades</option>${kg?`<option value="0"${RG==='0'?' selected':''}>KG</option>`:''}${Array.from({length:12},(_,i)=>`<option value="${i+1}"${String(i+1)===RG?' selected':''}>Grade ${i+1}</option>`).join('')}${ug?`<option value="13"${RG==='13'?' selected':''}>Undergrad</option>`:''}</select><select id="rex" aria-label="Exam for resources"><option value="">All exams</option>${RE.includes('|')?`<option value="${esc(RE)}" selected>${esc(RE.split('|').join(', '))}</option>`:''}${EX.map(x=>`<option${x===RE?' selected':''}>${esc(x)}</option>`).join('')}</select></div>`+tops.map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="${t===RT}">${t==='All'?'All topics':esc(t)}</button>`).join('');
   $('rfn').textContent=(RT==='All'?0:1)+(RE?1:0)+(RG?1:0)||'';
   const L=B.map((b,i)=>[b,i]).filter(([b])=>(RT==='All'||b.topic===RT)&&(!RE||RE.split('|').some(x=>(b.best||[]).includes(x)))&&(!RG||(r=>!r||(+RG>=r[0]&&+RG<=r[1]))(bgr(b)))).sort((x,y)=>(y[0].start?1:0)-(x[0].start?1:0));
   $('books').innerHTML=(L.length?'':'<p class="empty">No books for this choice yet.</p>')+L.map(([b,i])=>`<article class="bk${b.start?' sth':''}" id="b${i}" style="--c:${TC[b.topic]||'#c9581f'}">${shBtn('book',i,'Share '+b.t)}${cover(b)}<div class="bkb">${b.start?`<span class="sh">${STAR}Start here</span>`:''}<h4>${esc(b.t)}${isNew(b)?NEWB:''}</h4><p class="au">${esc(b.a)}</p>${b.d?`<p class="bd2">${esc(b.d)}</p>`:''}<div class="ch"><span>Grades ${esc(b.g)}</span><span class="tp">${esc(b.topic)}</span></div>${(b.best||[]).length?`<p class="bf">Best for: ${esc(b.best.join(', '))}</p>`:''}${bookLinks(b)}</div></article>`).join('');
-  $('sites').innerHTML=S.map((x,i)=>`<div class="stw"><a class="st2" href="${esc(x.u)}" target="_blank" rel="noopener"><b>${esc(x.n)}${isNew(x)?NEWB:''}</b><span>${esc(x.d)}</span><br><i>${esc(host(x.u))} ↗</i></a>${shBtn('site',i,'Share '+x.n)}</div>`).join('');
+  const SL=S.map((x,i)=>[x,i]).filter(([x])=>!RG||(r=>!r||(+RG>=r[0]&&+RG<=r[1]))(bgr(x)));
+  $('sites').innerHTML=(SL.length?'':'<p class="empty">No websites for this grade yet.</p>')+SL.map(([x,i])=>`<div class="stw"><a class="st2" href="${esc(x.u)}" target="_blank" rel="noopener"><b>${esc(x.n)}${isNew(x)?NEWB:''}${x.k?`<em class="sk">${SK[x.k]||''}${esc(x.k)}</em>`:''}</b><span>${esc(x.d)}</span><br><i>${x.g?'Grades '+esc(x.g)+' · ':''}${esc(host(x.u))} ↗</i></a>${shBtn('site',i,'Share '+x.n)}</div>`).join('');
 }
 /* sharing: links can't open the page at one exam (claude.ai drops anything added to the link),
    so each share is a full message with the details, ending with the page link */
@@ -1113,7 +1115,7 @@ function bookMsg(b){
   if(at.length)L.push('','🔗 '+at.join(' & ')+(at.length>1?' links':' link')+' on *MathZo*');
   return L.join('\n')+foot(link(b)||'#books');
 }
-const siteMsg=s=>`🌐 *${s.n}*${s.d?'\n\n'+s.d:''}\n\n🔗 Link on *MathZo*, under Books & websites`+foot('#books');
+const siteMsg=s=>`🌐 *${s.n}*${s.g||s.k?'\n🎓 '+[s.g?'Grades '+s.g:'',s.k||''].filter(Boolean).join(' · '):''}${s.d?'\n\n'+s.d:''}\n\n🔗 Link on *MathZo*, under Books & websites`+foot('#books');
 /* a grade's upcoming exams, soonest first, plus its "Start here" books */
 function gradeMsg(v){
   if(v==='')return SHARE_TXT;
