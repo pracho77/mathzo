@@ -692,7 +692,7 @@ body:not(.t-comp) .chd{display:none!important}
 </div></section>
 
 <footer class="band mfoot"><div class="wrap">
-  <p>Grades are recommended Indian school grades (KG = kindergarten, UG = undergraduate). Open a competition for full eligibility.</p>
+  <p>Grades are recommended Indian school grades. Open a competition for full eligibility.</p>
   <p class="disc">Disclaimer: This is a voluntary effort to help students &amp; parents, put together by passionate young mathematicians, including IMOTC participants &amp; their parents. Details &amp; dates change every year &amp; may be out of date, so always confirm on the official website before registering. We can't be held responsible for any errors.</p>
 </div></footer>
 
@@ -802,8 +802,11 @@ const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){retu
 const linkify=s=>esc(s).replace(/https?:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${esc(host(u))}</a>`);
 const urls=s=>String(s||'').match(/https?:\/\/[^\s]+/g)||[];
 const T=new Date();T.setHours(0,0,0,0);
-const gl=g=>g===0?'KG':g===13?'UG':String(g);
-const gTxt=g=>gl(g[0])+(g[1]!==g[0]?'-'+gl(g[1]):'');
+const gl=g=>g===0?'KG':String(g);
+// say "college", not "UG", so nobody needs a footnote to read it
+const gTxt=g=>g[0]===13?'College':gl(g[0])+(g[1]===g[0]?'':g[1]===13?' to college':'-'+gl(g[1]));
+const gLab=g=>g[0]===13?'College':'Grades '+gTxt(g);
+const gStr=t=>(r=>r?gLab(r):'Grades '+t)(bgr({g:t}));
 /* "3-12" -> "Grades 3-12", "12 & below" -> "Grade 12 & below"; words like "Middle school" stay as they are */
 const gradeWords=v=>{v=String(v||'').trim();if(!/^(\d|K\d|KG|Sr KG)/i.test(v))return v;return(/^[^(]*[-\/]/.test(v)?'Grades ':'Grade ')+v};
 function fd(e){
@@ -848,7 +851,7 @@ function board(){
   $('board').innerHTML=evs.length?evs.map(e=>{const u=until(e),now=!e.month&&e.start<T,dd=now?T:e.start,mk=dd.getFullYear()+'-'+dd.getMonth();
    const hd=mk!==lastM?`<div class="mh"><b>${MN[dd.getMonth()]}</b><span>${dd.getFullYear()}</span></div>`:'';lastM=mk;return hd+`<button class="ev" type="button" data-go="${esc(e.k.name)}">
    <span class="num${e.month?' mo':now?' now':''}">${e.month?'TBA':now?'Now':dd.getDate()}<small>${e.month?'date':now?'till<br>'+MN[e.end.getMonth()]+' '+e.end.getDate():DAY[dd.getDay()]}</small></span>
-   <span><span class="en">${esc(e.k.name)}${isNew(XT(e.k))?NEWB:''}</span><span class="ew" style="display:block">${e.g?`<span class="tag gr">Grades ${gl(e.g[0])}${e.g[1]!==e.g[0]?'-'+gl(e.g[1]):''}</span>`:''}${esc([e.who,e.label].filter(Boolean).join(' - '))}${e.range&&!e.month&&!now?' ('+fd(e)+')':''}</span>${e.reg?regLine(e.reg):''}</span>
+   <span><span class="en">${esc(e.k.name)}${isNew(XT(e.k))?NEWB:''}</span><span class="ew" style="display:block">${e.g?`<span class="tag gr">${gLab(e.g)}</span>`:''}${esc([e.who,e.label].filter(Boolean).join(' - '))}${e.range&&!e.month&&!now?' ('+fd(e)+')':''}</span>${e.reg?regLine(e.reg):''}</span>
    <span class="cd${u.hot?' hot':''}">${u.t}${u.s?`<small>${u.s}</small>`:''}</span></button>`}).join(''):`<p class="empty">No upcoming exam dates${$('gr').value?' for this grade yet. Try All grades':''}.</p>`;
 }
 function splitName(n){const m=n.match(/^(.*?)\s*\(([^)]*)\)\s*(?:-\s*(.*))?$/);if(!m)return[n,''];let[,a,b,c]=m;if(c&&b&&c.includes(b))b='';const sub=[b,c].filter(Boolean).join(' - ');if(/^[A-Z]{3,6}$/.test(b)&&a.length>28&&!c)return[b,a];return[a,sub]}
@@ -1049,9 +1052,9 @@ function resources(){
   $('rtabs').innerHTML=`<div class="rsel"><select id="rex" aria-label="Exam for resources"><option value="">All exams</option>${RE.includes('|')?`<option value="${esc(RE)}" selected>${esc(RE.split('|').join(', '))}</option>`:''}${EX.map(x=>`<option${x===RE?' selected':''}>${esc(x)}</option>`).join('')}</select></div>`+tops.map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="${t===RT}">${t==='All'?'All topics':esc(t)}</button>`).join('');
   $('rfn').textContent=(RT==='All'?0:1)+(RE?1:0)||'';
   const L=B.map((b,i)=>[b,i]).filter(([b])=>(RT==='All'||b.topic===RT)&&(!RE||RE.split('|').some(x=>(b.best||[]).includes(x)))&&(!RG||(r=>!r||(+RG>=r[0]&&+RG<=r[1]))(bgr(b)))).sort((x,y)=>(y[0].start?1:0)-(x[0].start?1:0));
-  $('books').innerHTML=(L.length?'':'<p class="empty">No books for this choice yet.</p>')+L.map(([b,i])=>`<article class="bk${b.start?' sth':''}" id="b${i}" style="--c:${TC[b.topic]||'#c9581f'}">${shBtn('book',i,'Share '+b.t)}${cover(b)}<div class="bkb">${b.start?`<span class="sh">${STAR}Start here</span>`:''}<h4>${esc(b.t)}${isNew(b)?NEWB:''}</h4><p class="au">${esc(b.a)}</p>${b.d?`<p class="bd2">${esc(b.d)}</p>`:''}<div class="ch"><span>Grades ${esc(b.g)}</span><span class="tp">${esc(b.topic)}</span></div>${(b.best||[]).length?`<p class="bf">Best for: ${esc(b.best.join(', '))}</p>`:''}${bookLinks(b)}</div></article>`).join('');
+  $('books').innerHTML=(L.length?'':'<p class="empty">No books for this choice yet.</p>')+L.map(([b,i])=>`<article class="bk${b.start?' sth':''}" id="b${i}" style="--c:${TC[b.topic]||'#c9581f'}">${shBtn('book',i,'Share '+b.t)}${cover(b)}<div class="bkb">${b.start?`<span class="sh">${STAR}Start here</span>`:''}<h4>${esc(b.t)}${isNew(b)?NEWB:''}</h4><p class="au">${esc(b.a)}</p>${b.d?`<p class="bd2">${esc(b.d)}</p>`:''}<div class="ch"><span>${esc(gStr(b.g))}</span><span class="tp">${esc(b.topic)}</span></div>${(b.best||[]).length?`<p class="bf">Best for: ${esc(b.best.join(', '))}</p>`:''}${bookLinks(b)}</div></article>`).join('');
   const SL=S.map((x,i)=>[x,i]).filter(([x])=>!RG||(r=>!r||(+RG>=r[0]&&+RG<=r[1]))(bgr(x)));
-  $('sites').innerHTML=(SL.length?'':'<p class="empty">No websites for this grade yet.</p>')+SL.map(([x,i])=>`<div class="stw"><a class="st2" href="${esc(x.u)}" target="_blank" rel="noopener"><b>${esc(x.n)}${isNew(x)?NEWB:''}${x.k?`<em class="sk">${SK[x.k]||''}${esc(x.k)}</em>`:''}</b><span>${esc(x.d)}</span><br><i>${x.g?'Grades '+esc(x.g)+' · ':''}${esc(host(x.u))} ↗</i></a>${shBtn('site',i,'Share '+x.n)}</div>`).join('');
+  $('sites').innerHTML=(SL.length?'':'<p class="empty">No websites for this grade yet.</p>')+SL.map(([x,i])=>`<div class="stw"><a class="st2" href="${esc(x.u)}" target="_blank" rel="noopener"><b>${esc(x.n)}${isNew(x)?NEWB:''}${x.k?`<em class="sk">${SK[x.k]||''}${esc(x.k)}</em>`:''}</b><span>${esc(x.d)}</span><br><i>${x.g?esc(gStr(x.g))+' · ':''}${esc(host(x.u))} ↗</i></a>${shBtn('site',i,'Share '+x.n)}</div>`).join('');
 }
 /* sharing: links can't open the page at one exam (claude.ai drops anything added to the link),
    so each share is a full message with the details, ending with the page link */
@@ -1077,7 +1080,7 @@ const foot=(h='')=>'\n\nShared from *MathZo* 👉 '+SHARE_URL+h;
 const FOOT=foot();
 function exMsg(k){
   const[t1,t2]=splitName(k.name),x=XT(k)||{},L=[`🏆 *${t1}*`+(t2?` (${t2})`:''),''];
-  L.push('🎓 '+[k.g?'Grades '+gTxt(k.g):'',kMode(k),kFee(k)].filter(nice).join(' · '));
+  L.push('🎓 '+[k.g?gLab(k.g):'',kMode(k),kFee(k)].filter(nice).join(' · '));
   L.push(k.nextEx?'📅 Exam: '+fd(k.nextEx)+(k.nextEx.who?` (${k.nextEx.who})`:''):k.state==='none'?'📅 Dates set by schools':'📅 Next dates not announced yet');
   if(k.nextReg)L.push('⏰ Register by '+fd(k.nextReg));
   if(x.aw)L.push('🏅 '+x.aw);
@@ -1102,21 +1105,21 @@ function calA(k,e,w){
   if(!e||e.month||e.end<T)return'';
   const t1=splitName(k.name)[0],reg=e.kind==='reg',day=reg?e.end:e.start;
   const title=reg?`${t1}: registration closes${w?` (${w})`:''}`:e.kind==='final'?`${t1}: ${w||'next round'}`:`${t1} exam${w?` (${w})`:''}`;
-  const info=[k.g?'Grades '+gTxt(k.g):'',kMode(k),kFee(k)].filter(nice).join(' · ');
+  const info=[k.g?gLab(k.g):'',kMode(k),kFee(k)].filter(nice).join(' · ');
   return calBtn(title,day,e.end,info,reg&&`${t1}: register this week${w?` (${w})`:''} - closes ${fd({start:day,end:day})}`);
 }
 // close an open 📅 menu after a choice, or on a tap anywhere else
 document.addEventListener('click',e=>{document.querySelectorAll('.calm[open]').forEach(d=>{if(!d.contains(e.target)||e.target.closest('.calp a'))d.open=false})});
 function bookMsg(b){
   const L=[`📚 *${b.t}*`];if(b.a)L.push('by '+b.a);
-  L.push('',[b.g?'Grades '+b.g:'',b.topic].filter(Boolean).join(' · '));
+  L.push('',[b.g?gStr(b.g):'',b.topic].filter(Boolean).join(' · '));
   const r=String(b.rating||'').match(/[\d.]+/);if(r)L.push(`⭐ ${r[0]} out of 5`);
   if((b.best||[]).length)L.push('Good for: '+b.best.join(', '));
   const at=[b.free?'Free official PDF':'',urls(b.amz).length?'Amazon':b.web?'Publisher site':''].filter(Boolean);
   if(at.length)L.push('','🔗 '+at.join(' & ')+(at.length>1?' links':' link')+' on *MathZo*');
   return L.join('\n')+foot(link(b)||'#books');
 }
-const siteMsg=s=>`🌐 *${s.n}*${s.g||s.k?'\n🎓 '+[s.g?'Grades '+s.g:'',s.k||''].filter(Boolean).join(' · '):''}${s.d?'\n\n'+s.d:''}\n\n🔗 Link on *MathZo*, under Books & sites`+foot('#books');
+const siteMsg=s=>`🌐 *${s.n}*${s.g||s.k?'\n🎓 '+[s.g?gStr(s.g):'',s.k||''].filter(Boolean).join(' · '):''}${s.d?'\n\n'+s.d:''}\n\n🔗 Link on *MathZo*, under Books & sites`+foot('#books');
 /* a grade's upcoming exams, soonest first, plus its "Start here" books */
 function gradeMsg(v){
   if(v==='')return SHARE_TXT;
@@ -1135,7 +1138,7 @@ function gradeMsg(v){
 function campMsg(r){
   const[t1,t2]=cname(r),L=[`🧠 *${t1}*`+(t2?` (${t2})`:''),''];
   if(!NG(r[2]))L.push('🏫 '+r[2]);
-  L.push('🎓 '+[r[7]?'Grades '+r[7]:r[6],NG(r[4])?'':r[4],NG(r[5])||/^online$/i.test(r[4])?'':r[5]].filter(Boolean).join(' · '));
+  L.push('🎓 '+[r[7]?gStr(r[7]):r[6],NG(r[4])?'':r[4],NG(r[5])||/^online$/i.test(r[4])?'':r[5]].filter(Boolean).join(' · '));
   L.push('💰 '+(NG(r[13])?'Cost not given':r[13]));
   L.push('📅 Camp dates: '+(NG(r[9])?'Not given':r[9]));
   if(!NG(r[10]))L.push('⏰ Apply by '+r[10]);
