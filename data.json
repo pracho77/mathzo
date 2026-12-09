@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-09",
  "formUrl": "",
  "headers": [
   "Exam Name",
@@ -2408,6 +2408,14 @@
    "g": "9-12",
    "k": "Video",
    "add": "2026-12-04"
+  },
+  {
+   "n": "At Right Angles",
+   "u": "https://azimpremjiuniversity.edu.in/magazines-for-school-teachers/at-right-angles",
+   "d": "Free maths magazine from Azim Premji University, with activities & puzzles for parents & teachers. In English, Hindi & Kannada",
+   "g": "1-8",
+   "k": "Magazine",
+   "add": "2026-12-09"
   }
  ],
  "extra": {
