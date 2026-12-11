@@ -676,7 +676,7 @@ body:not(.t-comp) .chd{display:none!important}
   <div class="rh"><h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22 9v6"/></svg>Camps</h2><span class="rha"><button type="button" class="shi" data-sh="sec" data-id="camps" aria-label="Share this section" title="Share this section"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.9l7.6-4.3M8.2 13.1l7.6 4.3"/></svg></button><button class="btn red sug" type="button" data-fb="4"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Suggest</button></span><p class="rdesc">In India and abroad, residential and online. Many are free or fully funded.</p></div>
   <button class="fxb pfb" type="button" aria-expanded="false" aria-controls="cbar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters<span class="pfn" id="cfn"></span></button>
   <div class="cbar pf" id="cbar"><select id="cgr" aria-label="Grade for camps"><option value="">All grades</option></select>
-  <button class="cchip" type="button" data-cf="in" aria-pressed="false">In India</button><button class="cchip" type="button" data-cf="ab" aria-pressed="false">Abroad</button><button class="cchip" type="button" data-cf="on" aria-pressed="false">Online</button><button class="cchip" type="button" data-cf="free" aria-pressed="false">Free / funded</button></div>
+  <button class="cchip" type="button" data-cf="in" aria-pressed="false">In India</button><button class="cchip" type="button" data-cf="ab" aria-pressed="false">Abroad</button><button class="cchip" type="button" data-cf="on" aria-pressed="false">Online</button><button class="cchip" type="button" data-cf="off" aria-pressed="false">Offline</button><button class="cchip" type="button" data-cf="free" aria-pressed="false">Free / funded</button></div>
   <div class="fsh" id="fsh-camps"></div>
   <div class="cgrid" id="cgrid"></div>
   <p class="cnote">Most camps announce next year's dates between December and February. Until then, we show last year's dates as a guide.</p>
@@ -1142,7 +1142,7 @@ function gradeMsg(v){
   if(tba.length)L.push('','🗓️ Dates not announced yet: '+tba.join(', '));
   const bk=(D.books||[]).filter(b=>b.start&&(r=>r&&g>=r[0]&&g<=r[1])(bgr(b)));
   if(bk.length)L.push('','📚 *Books to start with*',...bk.map(b=>'• '+b.t));
-  return L.join('\n')+FOOT;
+  return L.join('\n')+foot('/#comp?g='+g);
 }
 /* returns [message, pop-up title] */
 function campMsg(r){
@@ -1160,7 +1160,7 @@ function secMsg(id){const nb=(D.books||[]).length,ns=(D.sites||[]).length,nc=(D.
   return['🏆 *Maths competitions*\n📅 '+C.length+' competitions with dates, fees & past papers, by grade\n\nSee them all on *MathZo*:\n👉 '+SHARE_URL,'Share Competitions']}
 /* filtered lists: share what's on screen, with a link that reopens the same filters (#camps?g=8&f=in.free) */
 const gName=v=>+v===0?'KG':+v===13?'Undergrad':'Grade '+v;
-const FL={online:'Online',offline:'Offline',free:'Free',open:'Registration open'},CFL={in:'In India',ab:'Abroad',on:'Online',free:'Free / funded'};
+const FL={online:'Online',offline:'Offline',free:'Free',open:'Registration open'},CFL={in:'In India',ab:'Abroad',on:'Online',off:'Offline',free:'Free / funded'};
 function filt(t){const p=new URLSearchParams(),b=[],on=o=>Object.keys(o).filter(k=>o[k]);
   const add=(k,v,l)=>{if(v){p.set(k,v);b.push(...[].concat(l))}};
   if(t==='comp'){const f=on(F);add('g',$('gr').value,gName($('gr').value));add('f',f.join('.'),f.map(k=>FL[k]));add('q',$('q').value.trim(),'"'+$('q').value.trim()+'"')}
@@ -1197,7 +1197,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('#rtabs [data-t]'
 function fbLabel(){const i=$('fbt').selectedIndex,r=i===3,c=i===4;$('fbh').textContent=['Suggest a competition','Report an error','Share feedback','Recommend a resource','Suggest a camp'][i];$('fbdesc').textContent=['Know a good competition we have missed?','Spotted something wrong or outdated?','Tell us what would make this more useful.','Know a great book or website for young problem solvers?','Know a good maths camp we have missed?'][i]+' Your message opens in WhatsApp.';$('fbnl').textContent=r?'Book title or website name':c?'Camp name':i===1?'Competition, camp, book or website':'Competition name';$('fbd').placeholder=r?'Author, link, grades, why you recommend it':c?'Dates, grades, cost, where it is held':'Dates, grades, fee, or what needs correcting'}
 document.addEventListener('change',e=>{if(e.target.id==='fbt')fbLabel()});
 /* ---- camps tab ---- */
-const CF={in:false,ab:false,on:false,free:false};let CO=-1;
+const CF={in:false,ab:false,on:false,off:false,free:false};let CO=-1;
 const FOC={'Number theory & proofs':'#22324f','Olympiad prep':'#c9581f','Broad exploration':'#1f6a4c','Applied maths':'#7a4ea3'};
 const NG=v=>!v||/^not given$/i.test(String(v).trim());
 const CDR=/^([A-Z][a-z]{2}) (\d{1,2})(?: - (?:([A-Z][a-z]{2}) )?(\d{1,2}))?, (\d{4})/;
@@ -1210,6 +1210,7 @@ const cbd=(d,ok)=>{const n=cdays(d);return`<span class="bd${n<=30?' hot':ok?' ok
 const cgr=r=>{const m=String(r[7]||'').match(/(\d+)\s*-\s*(\d+)/);return m?[+m[1],+m[2]]:null};
 const cfree=r=>/^(free|full scholarship)/i.test(r[13]||'');
 const conl=r=>/online|both/i.test(r[4]||'');
+const coff=r=>/residential|in person|offline|both/i.test(r[4]||'');
 /* a symbol for the kind of host; whichever kind is named first in the organiser wins */
 const HOSTS=[[/universit|IIT|IISc|IISER|\bISI\b|\bCMI\b|HBCSE|TIFR|institute|college/i,'University or institute','<path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>'],
   [/foundation/i,'Foundation or non-profit','<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>']];
@@ -1263,7 +1264,7 @@ function campDetail(r,c){
   const rm=!NG(r[20])?`<section class="blk rm"><span class="ic" aria-hidden="true">i</span><div><p>${esc(r[20])}</p></div></section>`:'';
   return`<div class="dx cdx">${top}${kd}${pp?`<div class="dpair">${aw}${pp}</div>`:aw}${rm}</div>`}
 function campList(){const R=D.camps||[],g=$('cgr').value===''?null:+$('cgr').value;
-  const L=R.map((r,i)=>({r,i,c:cdate(r)})).filter(({r})=>(g==null||(x=>!x||(g>=x[0]&&g<=x[1]))(cgr(r)))&&(!CF.in||r[3]==='India')&&(!CF.ab||r[3]==='Abroad')&&(!CF.on||conl(r))&&(!CF.free||cfree(r)));
+  const L=R.map((r,i)=>({r,i,c:cdate(r)})).filter(({r})=>(g==null||(x=>!x||(g>=x[0]&&g<=x[1]))(cgr(r)))&&(!CF.in||r[3]==='India')&&(!CF.ab||r[3]==='Abroad')&&(!CF.on||conl(r))&&(!CF.off||coff(r))&&(!CF.free||cfree(r)));
   return L.sort((a,b)=>a.c.k-b.c.k||a.c.last-b.c.last||a.i-b.i)}
 function camps(){if(!(D.camps||[]).length)return;const L=campList();
   $('cfn').textContent=($('cgr').value===''?0:1)+Object.values(CF).filter(Boolean).length||'';
@@ -1306,7 +1307,7 @@ function goFilt(t,p){const f=(p.get('f')||'').split('.'),g=/^(1[0-3]|[0-9])$/.te
   if(t==='camps'){setTab('camps');$('cgr').value=g;Object.keys(CF).forEach(k=>CF[k]=f.includes(k));document.querySelectorAll('.cchip').forEach(x=>x.setAttribute('aria-pressed',CF[x.dataset.cf]));camps();pfo('cbar')}
   else if(t==='books'||t==='res'){setTab('res');RG=g;RE=p.get('e')||'';RT=p.get('t')||'All';resources();if(RE||RT!=='All')pfo('rtabs')}
   else{setTab('comp');$('q').value=p.get('q')||'';Object.keys(F).forEach(k=>F[k]=f.includes(k));document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',F[c.dataset.f]));updateFx();setGrade(g);list();
-    document.querySelector('main.lst .bar').classList.add('fxo');$('fxb').setAttribute('aria-expanded',true);jump(()=>document.querySelector('main.lst'),n=>n.getBoundingClientRect().top+scrollY-8)}}
+    if(f.some(Boolean)||p.get('q')){document.querySelector('main.lst .bar').classList.add('fxo');$('fxb').setAttribute('aria-expanded',true);jump(()=>document.querySelector('main.lst'),n=>n.getBoundingClientRect().top+scrollY-8)}}}
 const cOpen=i=>{CO=CO===i?-1:i;camps();const n=document.querySelector(`.cc[data-ci="${i}"]`);if(n)n.scrollIntoView({behavior:'smooth',block:CO===i?'start':'nearest'})};
 $('cgrid').addEventListener('click',e=>{const x=e.target.closest('[data-cclose]');if(x){cOpen(+x.dataset.cclose);return}
   if(e.target.closest('a,summary,details,[data-sh]'))return;const c=e.target.closest('.cc');if(!c||c.classList.contains('on'))return;cOpen(+c.dataset.ci)});
@@ -1314,7 +1315,7 @@ $('cgrid').addEventListener('keydown',e=>{const c=e.target.closest('.cc');if(c&&
 $('cgr').innerHTML='<option value="">All grades</option>'+Array.from({length:12},(_,i)=>`<option value="${i+1}">Grade ${i+1}</option>`).join('');
 $('cgr').addEventListener('change',camps);
 document.addEventListener('click',e=>{const b=e.target.closest('.pfb');if(!b)return;const o=$(b.getAttribute('aria-controls')).classList.toggle('pfo');b.setAttribute('aria-expanded',o)});
-document.querySelectorAll('.cchip').forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.cf;CF[f]=!CF[f];if(f==='in'&&CF.in)CF.ab=false;if(f==='ab'&&CF.ab)CF.in=false;document.querySelectorAll('.cchip').forEach(x=>x.setAttribute('aria-pressed',CF[x.dataset.cf]));camps()}));
+document.querySelectorAll('.cchip').forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.cf;CF[f]=!CF[f];if(f==='in'&&CF.in)CF.ab=false;if(f==='ab'&&CF.ab)CF.in=false;if(f==='on'&&CF.on)CF.off=false;if(f==='off'&&CF.off)CF.on=false;document.querySelectorAll('.cchip').forEach(x=>x.setAttribute('aria-pressed',CF[x.dataset.cf]));camps()}));
 document.addEventListener('click',e=>{if(e.target.closest('[data-rex]')||e.target.closest('a[href^="#b"]'))setTab('res')},true);
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
   if(/recommend/i.test((d.headers||[])[3]||'')){const mv=a=>[...a.slice(0,3),...a.slice(4),a[3]??''];d.headers=mv(d.headers);d.rows=d.rows.map(r=>{r=r.slice();while(r.length<20)r.push('');return[r[0],...mv(r.slice(1))]})}
