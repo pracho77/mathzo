@@ -525,6 +525,7 @@ body.tour2 .bar .reslink{visibility:hidden}
 .shi .ico{width:16px;height:16px;stroke:var(--orange)}.shi:hover{background:#fdf0e6;border-color:var(--orange)}
 .shc{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid #f3c9a8;background:#fdf0e6;color:var(--orange);font:600 13px var(--body);cursor:pointer;white-space:nowrap}
 .shc .ico{width:14px;height:14px;stroke:var(--orange)}.shc:hover{background:#fff;border-color:var(--orange)}
+.fsh{margin:4px 0 14px}.fsh:empty{display:none}
 .cn .shc{margin-left:auto;align-self:flex-start;flex-shrink:0}
 .cal{display:inline-flex;align-items:center;justify-content:center;width:30px;height:28px;margin-left:4px;border-radius:8px;border:1px solid #c6d1e6;background:#fff;font-size:15px;line-height:1;text-decoration:none;vertical-align:middle}.cal:hover{border-color:var(--navy);background:var(--navysoft)}
 .calm{display:inline}.calm summary{list-style:none;cursor:pointer}.calm summary::-webkit-details-marker{display:none}
@@ -663,6 +664,7 @@ body:not(.t-comp) .chd{display:none!important}
   <span class="count" id="count"></span>
 </div></div>
 <div class="wrap">
+  <div class="fsh" id="fsh-comp"></div>
   <table class="tt">
     <thead><tr><th>Competition</th><th>Grades</th><th>Mode</th><th>Fee</th><th>Next exam</th></tr></thead>
     <tbody id="list"></tbody>
@@ -675,6 +677,7 @@ body:not(.t-comp) .chd{display:none!important}
   <button class="fxb pfb" type="button" aria-expanded="false" aria-controls="cbar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters<span class="pfn" id="cfn"></span></button>
   <div class="cbar pf" id="cbar"><select id="cgr" aria-label="Grade for camps"><option value="">All grades</option></select>
   <button class="cchip" type="button" data-cf="in" aria-pressed="false">In India</button><button class="cchip" type="button" data-cf="ab" aria-pressed="false">Abroad</button><button class="cchip" type="button" data-cf="on" aria-pressed="false">Online</button><button class="cchip" type="button" data-cf="free" aria-pressed="false">Free / funded</button></div>
+  <div class="fsh" id="fsh-camps"></div>
   <div class="cgrid" id="cgrid"></div>
   <p class="cnote">Most camps announce next year's dates between December and February. Until then, we show last year's dates as a guide.</p>
   <div class="repw2"><button class="rep" type="button" data-fb="1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>Report error</button></div>
@@ -685,6 +688,7 @@ body:not(.t-comp) .chd{display:none!important}
   <h3 class="rsub rbk"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>Books</h3>
   <button class="fxb pfb" type="button" aria-expanded="false" aria-controls="rtabs"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters<span class="pfn" id="rfn"></span></button>
   <div class="rtabs pf" id="rtabs"></div>
+  <div class="fsh" id="fsh-res"></div>
   <div class="bgrid" id="books"></div>
   <h3 class="rsub"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Websites</h3>
   <div class="sgrid" id="sites"></div>
@@ -973,18 +977,21 @@ function detail(k){
 const PPI='<svg class="ico" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>';
 function ppAll(k){const o=[];[k.p,...k.subs].forEach(c=>urls(c[14]).forEach(u=>{if(!o.some(x=>x[1]===u))o.push([c===k.p?'':c[0].replace(/\s*[\(\[].*$/,''),u])}));return o}
 function ppLink(k){const a=ppAll(k);if(!a.length)return'';return a.length===1?`<a class="pp" href="${esc(a[0][1])}" target="_blank" rel="noopener">${PPI}Past papers</a>`:`<button class="pp" type="button" data-pp="${esc(k.name)}">${PPI}Past papers (${a.length} levels)</button>`}
-function list(){
+function compList(){
   const q=$('q').value.trim().toLowerCase(),g=$('gr').value===''?null:+$('gr').value;
-  let L=C.filter(k=>(!q||(k.name+' '+k.p.join(' ')+' '+k.subs.flat().join(' ')).toLowerCase().includes(q))
+  const L=C.filter(k=>(!q||(k.name+' '+k.p.join(' ')+' '+k.subs.flat().join(' ')).toLowerCase().includes(q))
     &&(g==null||!k.g||(g>=k.g[0]&&g<=k.g[1]))&&(!F.online||k.online)&&(!F.offline||k.offline)&&(!F.free||k.free)&&(!F.open||k.open));
   const rank={up:0,none:1,passed:2};
   L.sort($('so').value==='name'?(a,b)=>a.name.localeCompare(b.name):(a,b)=>rank[a.state]-rank[b.state]||((a.nextEx||a.next)&&(b.nextEx||b.next)?Math.max((a.nextEx||a.next).start,T)-Math.max((b.nextEx||b.next).start,T):0)||a.name.localeCompare(b.name));
+  return L}
+function list(){const L=compList();
   $('count').textContent=`${L.length} of ${C.length} competitions`;
   $('list').innerHTML=L.length?L.map(k=>{const ex=open.has(k.name),[t1,t2]=splitName(k.name);
    return`<tr class="row" tabindex="0" aria-expanded="${ex}" data-k="${esc(k.name)}"><td class="cnc"><div class="cn"><span class="ar" aria-hidden="true">${ex?'−':'+'}</span><span class="nm">${(x=>x&&x.hl?`<span class="hl">${TROPHY}${esc(x.hl)}</span>`:'')(XT(k))}<b>${esc(t1)}${isNew(XT(k))?NEWB:''}</b>${t2?`<small>${esc(t2)}</small>`:''}${ppLink(k)}</span>${ex?shBtn('exam',k.name,'Share '+t1,'Share'):''}</div></td>
    <td data-l="Grades" class="gc">${k.g?gTxt(k.g):'See details'}</td><td data-l="Mode" class="mc">${esc(kMode(k))}</td>
    <td data-l="Fee" class="fc">${esc(kFee(k))}</td><td data-l="Next exam" class="nx">${nextCell(k)}</td></tr>
    ${ex?`<tr class="det"><td colspan="5">${detail(k)}<button type="button" class="detx" data-close="${esc(k.name)}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>Close ${esc(t1)}</button></td></tr>`:''}`}).join(''):'<tr><td colspan="5" class="empty">No competitions match these filters.</td></tr>';
+  fshow('comp');
 }
 const save=()=>{try{localStorage.setItem('mlc2',JSON.stringify({F,gr:$('gr').value,so:$('so').value}))}catch(e){}};
 $('q').addEventListener('input',list);
@@ -1044,6 +1051,8 @@ function cvBad(i){i.parentElement.classList.add('no');i.remove()}
 function cvOk(i){if(i.naturalWidth<10)return cvBad(i);i.parentElement.classList.add('has')}
 function bookLinks(b){const a=amzLinks(b.amz).replace(/^<p class="amz">|<\/p>$/g,'');const x=[rating(b),b.free?`<a class="fr" href="${esc(b.free)}" target="_blank" rel="noopener">Free official PDF ↗</a>`:'',a,!a&&b.web?`<a href="${esc(b.web)}" target="_blank" rel="noopener">Publisher site ↗</a>`:''].join('');return x?`<p class="amz">${x}</p>`:''}
 const SK={Video:'▶ ',App:'📱 '};
+const bookList=()=>(D.books||[]).map((b,i)=>[b,i]).filter(([b])=>(RT==='All'||b.topic===RT)&&(!RE||RE.split('|').some(x=>(b.best||[]).includes(x)))&&(!RG||(r=>!r||(+RG>=r[0]&&+RG<=r[1]))(bgr(b)))).sort((x,y)=>(y[0].start?1:0)-(x[0].start?1:0));
+const siteList=()=>(D.sites||[]).map((x,i)=>[x,i]).filter(([x])=>!RG||(r=>!r||(+RG>=r[0]&&+RG<=r[1]))(bgr(x)));
 function resources(){
   const B=D.books||[],S=D.sites||[];if(!B.length&&!S.length){$('res').hidden=true;return}
   const ts=new Set(B.map(b=>b.topic));const tops=['All',...TORD.filter(t=>ts.has(t)),...[...ts].filter(t=>!TORD.includes(t)&&!THIDE.includes(t))];
@@ -1051,10 +1060,11 @@ function resources(){
   $('rgr').innerHTML=`<option value="">All grades</option>${kg?`<option value="0"${RG==='0'?' selected':''}>KG</option>`:''}${Array.from({length:12},(_,i)=>`<option value="${i+1}"${String(i+1)===RG?' selected':''}>Grade ${i+1}</option>`).join('')}${ug?`<option value="13"${RG==='13'?' selected':''}>Undergrad</option>`:''}`;
   $('rtabs').innerHTML=`<div class="rsel"><select id="rex" aria-label="Exam for resources"><option value="">All exams</option>${RE.includes('|')?`<option value="${esc(RE)}" selected>${esc(RE.split('|').join(', '))}</option>`:''}${EX.map(x=>`<option${x===RE?' selected':''}>${esc(x)}</option>`).join('')}</select></div>`+tops.map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="${t===RT}">${t==='All'?'All topics':esc(t)}</button>`).join('');
   $('rfn').textContent=(RT==='All'?0:1)+(RE?1:0)||'';
-  const L=B.map((b,i)=>[b,i]).filter(([b])=>(RT==='All'||b.topic===RT)&&(!RE||RE.split('|').some(x=>(b.best||[]).includes(x)))&&(!RG||(r=>!r||(+RG>=r[0]&&+RG<=r[1]))(bgr(b)))).sort((x,y)=>(y[0].start?1:0)-(x[0].start?1:0));
+  const L=bookList();
   $('books').innerHTML=(L.length?'':'<p class="empty">No books for this choice yet.</p>')+L.map(([b,i])=>`<article class="bk${b.start?' sth':''}" id="b${i}" style="--c:${TC[b.topic]||'#c9581f'}">${shBtn('book',i,'Share '+b.t)}${cover(b)}<div class="bkb">${b.start?`<span class="sh">${STAR}Start here</span>`:''}<h4>${esc(b.t)}${isNew(b)?NEWB:''}</h4><p class="au">${esc(b.a)}</p>${b.d?`<p class="bd2">${esc(b.d)}</p>`:''}<div class="ch"><span>${esc(gStr(b.g))}</span><span class="tp">${esc(b.topic)}</span></div>${(b.best||[]).length?`<p class="bf">Best for: ${esc(b.best.join(', '))}</p>`:''}${bookLinks(b)}</div></article>`).join('');
-  const SL=S.map((x,i)=>[x,i]).filter(([x])=>!RG||(r=>!r||(+RG>=r[0]&&+RG<=r[1]))(bgr(x)));
+  const SL=siteList();
   $('sites').innerHTML=(SL.length?'':'<p class="empty">No websites for this grade yet.</p>')+SL.map(([x,i])=>`<div class="stw"><a class="st2" href="${esc(x.u)}" target="_blank" rel="noopener"><b>${esc(x.n)}${isNew(x)?NEWB:''}${x.k?`<em class="sk">${SK[x.k]||''}${esc(x.k)}</em>`:''}</b><span>${esc(x.d)}</span><br><i>${x.g?esc(gStr(x.g))+' · ':''}${esc(host(x.u))} ↗</i></a>${shBtn('site',i,'Share '+x.n)}</div>`).join('');
+  fshow('res');
 }
 /* sharing: links can't open the page at one exam (claude.ai drops anything added to the link),
    so each share is a full message with the details, ending with the page link */
@@ -1148,7 +1158,30 @@ function secMsg(id){const nb=(D.books||[]).length,ns=(D.sites||[]).length,nc=(D.
   if(id==='camps')return['🧠 *Maths camps*\n🌍 '+nc+' camps in India & abroad, many free or fully funded, with dates, cost & how to get in\n\nSee them all on *MathZo*:\n👉 '+SHARE_URL+'#camps','Share Camps'];
   if(id==='res')return['📚 *Maths olympiad books & websites*\n📖 '+nb+' hand-picked books & '+ns+' websites to prepare for maths contests & olympiads, by grade, exam & topic\n\nSee them all on *MathZo*:\n👉 '+SHARE_URL+'#books','Share Books & sites'];
   return['🏆 *Maths competitions*\n📅 '+C.length+' competitions with dates, fees & past papers, by grade\n\nSee them all on *MathZo*:\n👉 '+SHARE_URL,'Share Competitions']}
+/* filtered lists: share what's on screen, with a link that reopens the same filters (#camps?g=8&f=in.free) */
+const gName=v=>+v===0?'KG':+v===13?'Undergrad':'Grade '+v;
+const FL={online:'Online',offline:'Offline',free:'Free',open:'Registration open'},CFL={in:'In India',ab:'Abroad',on:'Online',free:'Free / funded'};
+function filt(t){const p=new URLSearchParams(),b=[],on=o=>Object.keys(o).filter(k=>o[k]);
+  const add=(k,v,l)=>{if(v){p.set(k,v);b.push(...[].concat(l))}};
+  if(t==='comp'){const f=on(F);add('g',$('gr').value,gName($('gr').value));add('f',f.join('.'),f.map(k=>FL[k]));add('q',$('q').value.trim(),'"'+$('q').value.trim()+'"')}
+  else if(t==='camps'){const f=on(CF);add('g',$('cgr').value,gName($('cgr').value));add('f',f.join('.'),f.map(k=>CFL[k]))}
+  else{add('g',RG,gName(RG));add('e',RE,RE.split('|').join(', '));add('t',RT==='All'?'':RT,RT)}
+  return{b,h:'#'+(t==='res'?'books':t)+'?'+p}}
+const upto=(a,n=15)=>a.length>n?[...a.slice(0,n),`+ ${a.length-n} more on MathZo`]:a;
+/* returns [message, pop-up title, how many] */
+function filtMsg(t){const{b,h}=filt(t),tag=b.join(' · '),L=[];let n,what;
+  if(t==='comp'){const x=compList();n=x.length;what=n+' competition'+(n===1?'':'s');
+    L.push(`🏆 *Maths competitions · ${tag}*`,'',...upto(x.map(k=>{const e=k.fut.find(e=>e.kind!=='reg');return'• '+splitName(k.name)[0]+': '+(e?fd(e):'dates not announced yet')})))}
+  else if(t==='camps'){const x=campList();n=x.length;what=n+' camp'+(n===1?'':'s');
+    L.push(`🧠 *Maths camps · ${tag}*`,'',...upto(x.map(({r})=>'• '+cname(r)[0]+': '+(cpe(r[9])>=T?r[9]:'next dates not announced yet'))))}
+  else{const bk=bookList(),st=RT==='All'&&!RE?siteList():[];n=bk.length+st.length;what=bk.length+' book'+(bk.length===1?'':'s')+(st.length?' & '+st.length+' site'+(st.length===1?'':'s'):'');
+    L.push(`📚 *Maths books${st.length?' & sites':''} · ${tag}*`);
+    if(bk.length)L.push('','📖 *Books*',...upto(bk.map(([x])=>'• '+x.t+(x.a?', '+x.a:''))));
+    if(st.length)L.push('','🌐 *Websites*',...upto(st.map(([x])=>'• '+x.n)))}
+  return[L.join('\n')+'\n\n👉 See this list on *MathZo*: '+SHARE_URL+'/'+h,'Share these '+what,n]}
+function fshow(t){const n=$('fsh-'+t);if(!n)return;const m=filt(t).b.length?filtMsg(t):null;n.innerHTML=m&&m[2]?shBtn('filt',t,m[1],m[1]):''}
 function shareMsg(kind,id){
+  if(kind==='filt')return filtMsg(id);
   if(kind==='exam'){const k=C.find(y=>y.name===id);return k&&[exMsg(k),'Share '+splitName(k.name)[0]]}
   if(kind==='book'){const b=(D.books||[])[+id];return b&&[bookMsg(b),'Share this book']}
   if(kind==='site'){const s=(D.sites||[])[+id];return s&&[siteMsg(s),'Share this website']}
@@ -1229,11 +1262,11 @@ function campDetail(r,c){
   const pp=!NG(r[19])||lc?`<section class="blk ppx"><h3 class="dh">${ic('pp')}Getting in</h3><dl class="fl" style="display:grid;gap:8px">${lc?`<div><dt>Linked competition</dt><dd>${lc}</dd></div>`:''}${!NG(r[19])?`<div><dt>Past application problems</dt><dd>${esc(r[19])}</dd></div>`:''}<div><dt>How to get in</dt><dd>${esc(r[11])}</dd></div></dl></section>`:'';
   const rm=!NG(r[20])?`<section class="blk rm"><span class="ic" aria-hidden="true">i</span><div><p>${esc(r[20])}</p></div></section>`:'';
   return`<div class="dx cdx">${top}${kd}${pp?`<div class="dpair">${aw}${pp}</div>`:aw}${rm}</div>`}
-function camps(){const R=D.camps||[];if(!R.length)return;
-  const g=$('cgr').value===''?null:+$('cgr').value;
+function campList(){const R=D.camps||[],g=$('cgr').value===''?null:+$('cgr').value;
   const L=R.map((r,i)=>({r,i,c:cdate(r)})).filter(({r})=>(g==null||(x=>!x||(g>=x[0]&&g<=x[1]))(cgr(r)))&&(!CF.in||r[3]==='India')&&(!CF.ab||r[3]==='Abroad')&&(!CF.on||conl(r))&&(!CF.free||cfree(r)));
-  $('cfn').textContent=(g==null?0:1)+Object.values(CF).filter(Boolean).length||'';
-  L.sort((a,b)=>a.c.k-b.c.k||a.c.last-b.c.last||a.i-b.i);
+  return L.sort((a,b)=>a.c.k-b.c.k||a.c.last-b.c.last||a.i-b.i)}
+function camps(){if(!(D.camps||[]).length)return;const L=campList();
+  $('cfn').textContent=($('cgr').value===''?0:1)+Object.values(CF).filter(Boolean).length||'';
   // small India map for the camp cards' India tag
   const INM='<svg class="in" viewBox="-2 -2 104 108" aria-label="India" role="img"><path d="M20.0 7.2 L24.8 0.0 L31.0 4.0 L35.2 8.3 L38.6 14.5 L36.6 19.2 L41.7 22.8 L44.5 29.3 L54.5 33.3 L68.6 36.2 L69.0 31.5 L71.4 33.7 L74.5 35.5 L82.1 35.1 L90.3 31.9 L100.0 30.4 L96.6 33.7 L93.4 37.7 L91.0 42.4 L89.3 47.1 L86.6 52.5 L84.1 53.2 L83.1 47.1 L80.7 49.6 L79.7 45.3 L83.1 42.4 L82.1 41.3 L74.8 40.9 L74.5 38.4 L71.0 37.7 L69.7 40.9 L71.4 44.9 L70.7 50.0 L71.7 53.9 L64.8 54.7 L63.1 59.7 L57.9 62.6 L54.5 66.3 L48.6 72.4 L41.7 76.0 L41.4 84.0 L40.3 90.9 L40.0 95.2 L36.9 99.2 L32.1 103.2 L28.6 100.3 L26.2 91.6 L22.8 85.8 L20.3 78.9 L17.9 72.8 L15.9 63.7 L16.2 57.2 L15.2 54.7 L14.1 52.1 L10.3 57.2 L6.2 56.5 L2.8 51.8 L6.9 49.6 L1.4 47.4 L0.0 46.0 L2.1 44.5 L8.6 44.2 L10.0 43.1 L6.9 36.6 L4.8 34.0 L8.3 31.1 L13.1 29.7 L16.6 25.7 L21.7 20.6 L22.1 17.0 L24.5 15.6 L21.4 13.4 L19.3 10.9Z"/></svg>';
   const GL2='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>';
@@ -1244,7 +1277,7 @@ function camps(){const R=D.camps||[];if(!R.length)return;
 <h3>${esc(t1)}${isNew({add:(D.campAdd||{})[r[0]]})?NEWB:''}${t2?`<small>${esc(t2)}</small>`:''}</h3>
 ${!NG(r[2])?`<p class="corg">${mono(r[2])}<span>${esc(r[2])}</span></p>`:''}
 ${on?campDetail(r,c):cardFacts(r,c)+(r[18]?`<p class="cwhy">${esc(r[18])}</p>`:'')}
-<div class="cft">${on?`<button type="button" class="detx" data-cclose="${i}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>Close ${esc(t1)}</button>`:`<span class="cmore"><i aria-hidden="true">+</i>Details</span>${web}`}</div></article>`}).join(''):'<p class="empty">No camps match these filters.</p>'}
+<div class="cft">${on?`<button type="button" class="detx" data-cclose="${i}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>Close ${esc(t1)}</button>`:`<span class="cmore"><i aria-hidden="true">+</i>Details</span>${web}`}</div></article>`}).join(''):'<p class="empty">No camps match these filters.</p>';fshow('camps')}
 function setTab(t,scroll){if(!['comp','camps','res'].includes(t))t='comp';document.body.classList.remove('t-comp','t-camps','t-res');document.body.classList.add('t-'+t);
   document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==t);
   document.querySelectorAll('.tabs [data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
@@ -1257,7 +1290,8 @@ const jump=(find,top)=>[150,700].forEach(ms=>setTimeout(()=>{const n=find();if(n
 /* open the tab, exam, camp or book that the address after # names */
 // camp <-> competition links: open the exact item, like a #link (data-link, not data-go: Next up uses data-go)
 document.addEventListener('click',e=>{const g=e.target.closest('[data-link]');if(!g)return;e.preventDefault();e.stopPropagation();try{history.replaceState(null,'',g.dataset.link)}catch(_){}goHash()},true);
-function goHash(){const h=decodeURIComponent(location.hash.slice(1)),x=LINKS[h];
+function goHash(){const raw=location.hash.slice(1),qi=raw.indexOf('?'),h=decodeURIComponent(qi<0?raw:raw.slice(0,qi)),x=LINKS[h];
+  if(qi>=0)return goFilt(h,new URLSearchParams(raw.slice(qi+1)));
   // mathzo.com/#tour opens the guided tour (for links sent to new visitors); the #tour is then dropped so a reload doesn't reopen it
   if(h==='tour'){try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}if(window.malogicTour)window.malogicTour();return}
   if(!x){setTab(h==='camps'?'camps':/^(books|res|b\d)/.test(h)?'res':'comp');return}
@@ -1267,6 +1301,12 @@ function goHash(){const h=decodeURIComponent(location.hash.slice(1)),x=LINKS[h];
   else if(x.kind==='camp'){const i=D.camps.indexOf(x.item);setTab('camps');CO=i;camps();jump(()=>document.querySelector(`.cc[data-ci="${i}"]`),n=>n.getBoundingClientRect().top+scrollY-12)}
   else{setTab('res');RT='All';RG='';RE='';resources();const i=D.books.indexOf(x.item);jump(()=>{const n=$('b'+i);if(n)n.classList.add('hit');return n},n=>n.getBoundingClientRect().top+scrollY-innerHeight/3)}
   try{history.replaceState(null,'','#'+h)}catch(_){}}
+function goFilt(t,p){const f=(p.get('f')||'').split('.'),g=/^(1[0-3]|[0-9])$/.test(p.get('g'))?p.get('g'):'';
+  const pfo=id=>{$(id).classList.add('pfo');document.querySelector(`[aria-controls="${id}"]`).setAttribute('aria-expanded',true)};
+  if(t==='camps'){setTab('camps');$('cgr').value=g;Object.keys(CF).forEach(k=>CF[k]=f.includes(k));document.querySelectorAll('.cchip').forEach(x=>x.setAttribute('aria-pressed',CF[x.dataset.cf]));camps();pfo('cbar')}
+  else if(t==='books'||t==='res'){setTab('res');RG=g;RE=p.get('e')||'';RT=p.get('t')||'All';resources();if(RE||RT!=='All')pfo('rtabs')}
+  else{setTab('comp');$('q').value=p.get('q')||'';Object.keys(F).forEach(k=>F[k]=f.includes(k));document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',F[c.dataset.f]));updateFx();setGrade(g);list();
+    document.querySelector('main.lst .bar').classList.add('fxo');$('fxb').setAttribute('aria-expanded',true);jump(()=>document.querySelector('main.lst'),n=>n.getBoundingClientRect().top+scrollY-8)}}
 const cOpen=i=>{CO=CO===i?-1:i;camps();const n=document.querySelector(`.cc[data-ci="${i}"]`);if(n)n.scrollIntoView({behavior:'smooth',block:CO===i?'start':'nearest'})};
 $('cgrid').addEventListener('click',e=>{const x=e.target.closest('[data-cclose]');if(x){cOpen(+x.dataset.cclose);return}
   if(e.target.closest('a,summary,details,[data-sh]'))return;const c=e.target.closest('.cc');if(!c||c.classList.contains('on'))return;cOpen(+c.dataset.ci)});
