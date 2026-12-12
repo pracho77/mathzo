@@ -162,7 +162,7 @@
    "",
    "",
    "Aug 30, 2026",
-   "Jul 25, 2026",
+   "Jul 30, 2026",
    "Offline",
    "Partner/School",
    "₹250",
@@ -313,7 +313,7 @@
    0,
    "AMC 8",
    "",
-   "8 & below",
+   "8 & below (under 15.5 years)",
    "6-8",
    "Jan 22, 2027",
    "Jan 15, 2027",
@@ -335,7 +335,7 @@
    0,
    "AMC 10",
    "",
-   "10 & below",
+   "10 & below (under 17.5 years)",
    "9-10",
    "10A (Nov 6, 2026)\n10B (Nov 16, 2026)",
    "10A (Oct 30, 2026)\n10B (Nov 9, 2026)",
@@ -357,7 +357,7 @@
    0,
    "AMC 12",
    "",
-   "12 & below",
+   "12 & below (under 19.5 years)",
    "11-12",
    "12A (Nov 6, 2026)\n12B (Nov 16, 2026)",
    "12A (Oct 30, 2026)\n12B (Nov 9, 2026)",
@@ -383,7 +383,7 @@
    "",
    "Apr 17-30, 2027",
    "Mar 31, 2027",
-   "Online",
+   "Online (schools: online or offline)",
    "Direct",
    "₹590",
    "https://www.internationalolympiadacademy.com/olympiads/mathematical-kangaroo-competition",
@@ -536,8 +536,8 @@
    "6-7",
    "6-7",
    "Dec 6, 2026",
-   "Not given",
-   "Both (offline in Pune, online elsewhere)",
+   "Nov 23, 2026",
+   "Online (Round 2: offline in Pune, online elsewhere)",
    "Direct",
    "₹250",
    "https://www.bprim.org/programme/competition/2026/bmtsc",
@@ -665,7 +665,7 @@
    0,
    "Category B",
    "",
-   "11-12",
+   "11-12 & 1st year of college",
    "11-12",
    "",
    "",
@@ -913,7 +913,7 @@
    "",
    "Online (outside UK)",
    "Partners\nhttps://theabstractmath.com/ukmt/",
-   "₹2700",
+   "₹2500",
    "https://theabstractmath.com/ukmt/",
    "",
    "",
@@ -997,7 +997,7 @@
    "https://iymc.info/en/",
    "",
    "",
-   "Qualification round: Sep 27, 2026\nPre-final round: Nov 6, 2026\nFinal round: Dec 8, 2026",
+   "Qualification round: Sep 27, 2026\nPre-final round: Nov 8-10, 2026\nFinal round: Dec 8, 2026",
    "Not given",
    "Online",
    "Direct",
@@ -1120,7 +1120,7 @@
    "No",
    "https://berkeley.mt/archives/",
    "",
-   "Power Round (Async): TBA\nLive Online Event: Dec 5, 2026",
+   "Power Round (Async): Nov 28-29, 2026\nLive Online Event: Dec 5, 2026",
    ""
   ],
   [
@@ -1129,7 +1129,7 @@
    "https://www.bebras.in/",
    "3-12 & 1st year of college (ages 8-19)",
    "3-UG",
-   "Nov 16 - Dec 5, 2026",
+   "Nov 16 - Dec 12, 2026",
    "Nov 30, 2026",
    "Online",
    "Partner",
@@ -1143,7 +1143,7 @@
    "https://www.bebras.in/booklets",
    "",
    "NA",
-   ""
+   "School registration closed Nov 30, 2026; registered schools can still add students."
   ],
   [
    1,
@@ -2443,7 +2443,7 @@
   "Bhaskaracharya Mathematical Talent Search Competition (BMTSC)": {
    "lvl": "Intermediate",
    "lead": "Objective round → Subjective round",
-   "aw": "Certificates for all in both rounds; cash prizes & books for the top 3 in Round 2; cheer prizes (books) & a free Nurture Camp."
+   "aw": "Certificates for all in both rounds; cash prizes for the top 5 in Round 2 (₹5,000, ₹4,000, ₹3,000, ₹2,000, ₹1,000); cheer prizes (books) & a free Nurture Camp."
   },
   "Roots Contest": {
    "lvl": "Intermediate",
@@ -2519,7 +2519,7 @@
   "Logiqids": {
    "lvl": "Beginner",
    "lead": "First stage → Final stage (top 35% of each grade)",
-   "aw": "Final stage: trophies for ranks 1-5, medals for 6-20, certificates for all. Top performers (Grades 4-10) are invited to the LQ Ideathon at IIT Bombay."
+   "aw": "Final stage: trophies for ranks 1-5, medals for 6-20, certificates for all. Top performers (Grades 4-9) are invited to the LQ Ideathon at IIT Bombay (Dec 2027)."
   },
   "IPM (Institute for Promotion of Mathematics)": {
    "lvl": "Beginner",
