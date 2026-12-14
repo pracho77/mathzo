@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-14",
  "formUrl": "",
  "headers": [
   "Exam Name",
@@ -351,7 +351,7 @@
    "https://artofproblemsolving.com/wiki/index.php?title=AMC_10_Problems_and_Solutions",
    "https://artofproblemsolving.com/wiki/index.php?title=AMC_10#Resources",
    "AIME: Feb 5-6, 2027\n3 hours (15 Qs)",
-   "AIME is held only in the US & Canada, so it can't be taken from India.\nAIME cutoff: 100"
+   "AIME can be taken in India through AQEDMI, on the US dates (Feb 5-6, 2027). Must be 13 or older.\nAIME cutoff: 100"
   ],
   [
    0,
@@ -373,7 +373,7 @@
    "https://artofproblemsolving.com/wiki/index.php?title=AMC_12_Problems_and_Solutions",
    "https://artofproblemsolving.com/wiki/index.php?title=AMC_12#Resources",
    "AIME: Feb 5-6, 2027\n3 hours (15 Qs)",
-   "AIME is held only in the US & Canada, so it can't be taken from India.\nAIME cutoff: 85"
+   "AIME can be taken in India through AQEDMI, on the US dates (Feb 5-6, 2027). Must be 13 or older.\nAIME cutoff: 85"
   ],
   [
    1,
@@ -2432,7 +2432,7 @@
   },
   "AMC": {
    "lvl": "Intermediate (AMC 8) / Advanced (AMC 10, 12)",
-   "lead": "AMC 10/12 → AIME (held only in the US & Canada)",
+   "lead": "AMC 10/12 → AIME (can be taken in India through AQEDMI)",
    "aw": "Honor Roll (top 5%) & Distinguished Honor Roll (top 1%). AMC 8: Achievement Roll for Grade 6 & below scoring 15+."
   },
   "Math Kangaroo": {
