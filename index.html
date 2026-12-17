@@ -538,6 +538,11 @@ body.tour2 .bar .reslink{visibility:hidden}
 .nwb{display:inline-block;margin-left:7px;padding:0 7px;border-radius:999px;background:#d62828;color:#fff;font:600 11px/18px var(--body);vertical-align:2px;white-space:nowrap}
 @media(min-width:721px){.tt>thead>tr>th{position:sticky;top:var(--barh,68px);z-index:4}}
 .ygw{display:flex;align-items:center;gap:8px}
+/* 📅 Subscribe in Next up: its menu floats under the button instead of pushing the header */
+.ygw{flex-wrap:wrap;row-gap:8px}.sub{position:relative;margin-left:auto}.sub summary{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px;border-radius:999px;border:1px solid #a9b8d4;background:#fff;color:var(--navy);font-size:13.5px;font-weight:500;white-space:nowrap}
+.ygw .sub .calp{position:absolute;right:0;left:auto;top:40px;z-index:30;width:250px;background:#fff;border:1px solid #c6d1e6;border-radius:12px;padding:10px 12px;box-shadow:0 6px 18px rgba(26,23,20,.14);margin:0}
+.sub .calp a,.subc{font-size:13px;padding:5px 10px;border-radius:999px;border:1px solid #c6d1e6;background:#fff;color:var(--navy);text-decoration:none;cursor:pointer;font-family:inherit}
+.sub .calh{white-space:normal}
 .bk{position:relative}.bk>.shi{position:absolute;top:10px;right:10px;width:30px;height:30px}.bk .bkb{padding-right:30px}
 .stw{position:relative}.stw .st2{height:100%;padding-right:46px}.stw .shi{position:absolute;top:10px;right:10px;width:30px;height:30px}
 
@@ -798,6 +803,14 @@ function build(rows,today){
   }
   return comps;
 }
+/* Shared with calendars.js (it runs this block in Node), so keep it free of page code. */
+// build() reads Recommended Grades last (c[18]), so move that column to the end first
+function prepRows(d){if(/recommend/i.test((d.headers||[])[3]||'')){const mv=a=>[...a.slice(0,3),...a.slice(4),a[3]??''];d.headers=mv(d.headers);d.rows=d.rows.map(r=>{r=r.slice();while(r.length<20)r.push('');return[r[0],...mv(r.slice(1))]})}return d}
+function splitName(n){const m=n.match(/^(.*?)\s*\(([^)]*)\)\s*(?:-\s*(.*))?$/);if(!m)return[n,''];let[,a,b,c]=m;if(c&&b&&c.includes(b))b='';const sub=[b,c].filter(Boolean).join(' - ');if(/^[A-Z]{3,6}$/.test(b)&&a.length>28&&!c)return[b,a];return[a,sub]}
+const slug=s=>String(s).toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+const calTitle=(t1,kind,w)=>kind==='reg'?`${t1}: registration closes${w?` (${w})`:''}`:kind==='final'?`${t1}: ${w||'next round'}`:`${t1} exam${w?` (${w})`:''}`;
+// a level's short name for titles and the Key dates rows, e.g. "AMC 10A"
+const nm=e=>{const w=e.who||'',l=e.label||'';if(!l)return w;const t=w.split(' '),last=t[t.length-1];if(last&&l.startsWith(last)&&/\d/.test(last))return t.slice(0,-1).concat(l).join(' ');return e.kind==='final'?l:[w,l].filter(Boolean).join(' ')};
 /*PARSE-END*/
 
 const $=id=>document.getElementById(id);
@@ -858,7 +871,6 @@ function board(){
    <span><span class="en">${esc(e.k.name)}${isNew(XT(e.k))?NEWB:''}</span><span class="ew" style="display:block">${e.g?`<span class="tag gr">${gLab(e.g)}</span>`:''}${esc([e.who,e.label].filter(Boolean).join(' - '))}${e.range&&!e.month&&!now?' ('+fd(e)+')':''}</span>${e.reg?regLine(e.reg):''}</span>
    <span class="cd${u.hot?' hot':''}">${u.t}${u.s?`<small>${u.s}</small>`:''}</span></button>`}).join(''):`<p class="empty">No upcoming exam dates${$('gr').value?' for this grade yet. Try All grades':''}.</p>`;
 }
-function splitName(n){const m=n.match(/^(.*?)\s*\(([^)]*)\)\s*(?:-\s*(.*))?$/);if(!m)return[n,''];let[,a,b,c]=m;if(c&&b&&c.includes(b))b='';const sub=[b,c].filter(Boolean).join(' - ');if(/^[A-Z]{3,6}$/.test(b)&&a.length>28&&!c)return[b,a];return[a,sub]}
 function modeShort(m){m=String(m||'').toLowerCase();if(!m)return'-';const on=/online/.test(m),off=/offline|paper|centre/.test(m);if(/at school/.test(m))return'At school';if(/both/.test(m)||(on&&off))return'Online & offline';return on?'Online':off?'Offline':short(m)}
 function feeShort(f){f=String(f||'').trim();if(!f)return'-';const fr=/free/i.test(f);const am=[...f.matchAll(/(₹|€|S\$|A\$|C\$|\$)\s?([\d,.]+)(?:\s?-\s?([\d,.]+))?/g)];if(!am.length)return fr?'Free':'Fee: '+short(f);const sym=am[0][1],ns=am.flatMap(x=>[x[2],x[3]].filter(Boolean)).map(x=>parseFloat(x.replace(/,/g,'')));const lo=Math.min(...ns),hi=Math.max(...ns),fm=v=>v%1?v.toFixed(2):v.toLocaleString('en-IN');let r=sym+fm(lo)+(hi>lo?'-'+fm(hi):'');if(/team/i.test(f))r+='/team';return fr?'Free / '+r:r}
 const kMode=k=>modeShort([k.p,...k.subs].map(c=>c[5]).find(Boolean)||k.p[6]||'');
@@ -916,7 +928,6 @@ function detail(k){
   const top=acts||facts?`<div class="dtop">${acts}${facts}</div>`:'';
 
   /* key dates: merge same kind + date, hide past behind a toggle */
-  const nm=e=>{const w=e.who||'',l=e.label||'';if(!l)return w;const t=w.split(' '),last=t[t.length-1];if(last&&l.startsWith(last)&&/\d/.test(last))return t.slice(0,-1).concat(l).join(' ');return e.kind==='final'?l:[w,l].filter(Boolean).join(' ')};
   const G=[];for(const e of k.events){const g=G.find(y=>y.kind===e.kind&&+y.start===+e.start&&+y.end===+e.end);const n=nm(e);if(g){if(n&&!g.n.includes(n))g.n.push(n)}else G.push({...e,n:n?[n]:[]})}
   const badge=e=>{if(e.end<T||e.month)return'';const n=Math.round((e.start-T)/864e5);return n<=0?'<span class="bd hot">Now</span>':`<span class="bd${n<=7?' hot':''}">in ${n} day${n>1?'s':''}</span>`};
   const RW=[];for(const e of G){for(const nn of (e.n.length?e.n:[''])){const key=nn+(e.kind==='final'?' (next round)':'');let r=RW.find(y=>y.key===key);if(!r)RW.push(r={key,reg:null,exam:null});const c=e.kind==='reg'?'reg':'exam';if(!r[c])r[c]=e}}
@@ -1075,7 +1086,6 @@ const SHI='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="1
 const shBtn=(kind,id,label,text)=>`<button type="button" class="${text?'shc':'shi'}" data-sh="${kind}" data-id="${esc(id)}" aria-label="${esc(label)}" title="${esc(label)}">${SHI}${text?esc(text):''}</button>`;
 const nice=v=>v&&v!=='-';
 /* one short address per exam, camp and book, e.g. mathzo.com/#ioqm (made from the bold short name) */
-const slug=s=>String(s).toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 let LINKS={},SLUG=new Map();
 function makeLinks(){LINKS={};SLUG=new Map();
   const add=(kind,item,name)=>{let s=slug(name);if(!s)return;if(LINKS[s]||['camps','books','res'].includes(s))s=kind+'-'+s;if(!LINKS[s]){LINKS[s]={kind,item};SLUG.set(item,s)}};
@@ -1114,12 +1124,23 @@ function calBtn(title,day,last,info,early){
 function calA(k,e,w){
   if(!e||e.month||e.end<T)return'';
   const t1=splitName(k.name)[0],reg=e.kind==='reg',day=reg?e.end:e.start;
-  const title=reg?`${t1}: registration closes${w?` (${w})`:''}`:e.kind==='final'?`${t1}: ${w||'next round'}`:`${t1} exam${w?` (${w})`:''}`;
+  const title=calTitle(t1,e.kind,w);
   const info=[k.g?gLab(k.g):'',kMode(k),kFee(k)].filter(nice).join(' · ');
   return calBtn(title,day,e.end,info,reg&&`${t1}: register this week${w?` (${w})`:''} - closes ${fd({start:day,end:day})}`);
 }
 // close an open 📅 menu after a choice, or on a tap anywhere else
 document.addEventListener('click',e=>{document.querySelectorAll('.calm[open]').forEach(d=>{if(!d.contains(e.target)||e.target.closest('.calp a'))d.open=false})});
+/* 📅 Subscribe: one calendar per grade (cal/*.ics, written by calendars.js each time the data changes).
+   Calendar apps re-read the file by themselves, so a date changed in the Sheet reaches subscribers without them doing anything. */
+function subMenu(){const v=$('gr2').value,f=v===''?'all':'grade-'+(v==='0'?'kg':v==='13'?'college':v),u='mathzo.com/cal/'+f+'.ics',
+  name='MathZo · '+(v===''?'All grades':v==='0'?'KG':v==='13'?'College':'Grade '+v);
+  return `<span class="calh">${esc(name)}: every exam date &amp; registration deadline, kept up to date</span>`
+    +`<a href="webcal://${u}">iPhone, iPad or Mac</a>`
+    +`<a href="https://calendar.google.com/calendar/r?cid=${encodeURIComponent('webcal://'+u)}" target="_blank" rel="noopener">Google Calendar (Android too)</a>`
+    +`<a href="https://outlook.live.com/calendar/0/addfromweb?url=${encodeURIComponent('https://'+u)}&amp;name=${encodeURIComponent(name)}" target="_blank" rel="noopener">Outlook</a>`
+    +`<button type="button" class="subc" data-u="https://${u}">Copy link</button>`}
+document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('.sub')&&e.target.open)e.target.querySelector('.calp').innerHTML=subMenu()},true);
+document.addEventListener('click',e=>{const b=e.target.closest('.subc');if(!b)return;navigator.clipboard.writeText(b.dataset.u).then(()=>{b.textContent='Copied ✓'},()=>{b.textContent=b.dataset.u})});
 function bookMsg(b){
   const L=[`📚 *${b.t}*`];if(b.a)L.push('by '+b.a);
   L.push('',[b.g?gStr(b.g):'',b.topic].filter(Boolean).join(' · '));
@@ -1318,12 +1339,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('.pfb');if(!b)ret
 document.querySelectorAll('.cchip').forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.cf;CF[f]=!CF[f];if(f==='in'&&CF.in)CF.ab=false;if(f==='ab'&&CF.ab)CF.in=false;if(f==='on'&&CF.on)CF.off=false;if(f==='off'&&CF.off)CF.on=false;document.querySelectorAll('.cchip').forEach(x=>x.setAttribute('aria-pressed',CF[x.dataset.cf]));camps()}));
 document.addEventListener('click',e=>{if(e.target.closest('[data-rex]')||e.target.closest('a[href^="#b"]'))setTab('res')},true);
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
-  if(/recommend/i.test((d.headers||[])[3]||'')){const mv=a=>[...a.slice(0,3),...a.slice(4),a[3]??''];d.headers=mv(d.headers);d.rows=d.rows.map(r=>{r=r.slice();while(r.length<20)r.push('');return[r[0],...mv(r.slice(1))]})}
-  D=d;C=build(d.rows,T);
+  prepRows(d);D=d;C=build(d.rows,T);
   if(d.formUrl||d.whatsapp||d.email){
     $('repw2').innerHTML='<button class="rep" type="button" data-fb="1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>Report error</button>';
     
     document.querySelector('.ygw').insertAdjacentHTML('beforeend',shBtn('grade','','Share the list for this grade'));
+    document.querySelector('.ygw').insertAdjacentHTML('beforeend','<details class="calm sub"><summary title="Add these dates to your calendar. It updates by itself.">📅 Subscribe</summary><span class="calp"></span></details>');
     let SHX=SHARE_TXT;
     // api.whatsapp.com, not wa.me: wa.me's redirect turns emojis into � (found Dec 3, 2026)
     const shSet=(txt,title)=>{SHX=txt;$('shp').innerHTML=esc(txt).replace(/\*([^*]+)\*/g,'<b>$1</b>').replace(/\n/g,'<br>');$('shwa').href='https://api.whatsapp.com/send?text='+encodeURIComponent(txt);$('shtn').textContent=title||'';$('shtt').hidden=!title};
