@@ -4,8 +4,8 @@ PRODID:-//MathZo//Maths competition dates//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:MathZo · KG
-X-WR-CALDESC:Maths competition dates and registration deadlines from MathZo
- . Updates by itself.
+X-WR-CALDESC:Maths competition and camp dates and deadlines from MathZo. Up
+ dates by itself.
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
