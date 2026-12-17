@@ -543,6 +543,7 @@ body.tour2 .bar .reslink{visibility:hidden}
 .ygw .sub .calp,.crow .sub .calp{position:absolute;right:0;left:auto;top:40px;z-index:30;width:250px;background:#fff;border:1px solid #c6d1e6;border-radius:12px;padding:10px 12px;box-shadow:0 6px 18px rgba(26,23,20,.14);margin:0}
 .sub .calp a,.subc{font-size:13px;padding:5px 10px;border-radius:999px;border:1px solid #c6d1e6;background:#fff;color:var(--navy);text-decoration:none;cursor:pointer;font-family:inherit}
 .sub .calh{white-space:normal}
+.sub .calp select{min-height:36px;border-radius:999px;border:1px solid #a9b8d4;padding:0 12px;background:#fff;color:var(--navy);font:500 14px var(--body)}
 .sub .calp b{font-size:12.5px;color:var(--ink,#1a1714);margin-top:4px}.sub .calp small{font-size:12px;color:var(--mute);line-height:1.4}
 /* The picker says "All grades" / "Grade 7" by itself, so "Your grade" is for screen readers only (Next up and Books) */
 .yg>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -1151,8 +1152,11 @@ function calA(k,e,w){
 document.addEventListener('click',e=>{document.querySelectorAll('.calm[open]').forEach(d=>{if(!d.contains(e.target)||e.target.closest('.calp a'))d.open=false})});
 /* 📅 Subscribe: one calendar per grade (cal/*.ics, written by calendars.js each time the data changes).
    Calendar apps re-read the file by themselves, so a date changed in the Sheet reaches subscribers without them doing anything. */
-function subMenu(sel){const v=$(sel).value,f=v===''?'all':'grade-'+(v==='0'?'kg':v==='13'?'college':v),u='mathzo.com/cal/'+f+'.ics',
-  name='MathZo · '+(v===''?'All grades':v==='0'?'KG':v==='13'?'College':'Grade '+v);
+function subMenu(sel){const v=$(sel).value;
+  // with "All grades", ask for a grade first: a single grade's calendar is what a family needs
+  if(v==='')return `<span class="calh">Pick your grade to get every exam &amp; camp date for it</span><select class="subg" data-s="${sel}" aria-label="Your grade"><option value="">Choose grade</option>${[...$(sel).options].filter(o=>o.value!=='').map(o=>`<option value="${o.value}">${esc(o.text)}</option>`).join('')}</select>`;
+  const u='mathzo.com/cal/grade-'+(v==='0'?'kg':v==='13'?'college':v)+'.ics',
+  name='MathZo · '+(v==='0'?'KG':v==='13'?'College':'Grade '+v);
   return `<span class="calh">${esc(name)}: every exam &amp; camp date and deadline, kept up to date</span>`
     +`<b>iPhone or iPad</b><button type="button" class="subc" data-u="https://${u}">Copy link</button>`
     +`<small>Then Settings → Calendar → Accounts → Add Account → Other → Add Subscribed Calendar, and paste.</small>`
@@ -1160,6 +1164,8 @@ function subMenu(sel){const v=$(sel).value,f=v===''?'all':'grade-'+(v==='0'?'kg'
     +`<small>Google adds calendars from a link only on a computer. It then shows in the Calendar app on your phone too.</small>`
     +`<b>Outlook</b><a href="https://outlook.live.com/calendar/0/addfromweb?url=${encodeURIComponent('https://'+u)}&amp;name=${encodeURIComponent(name)}" target="_blank" rel="noopener">Add to Outlook</a>`}
 document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('.sub')&&e.target.open)e.target.querySelector('.calp').innerHTML=subMenu(e.target.dataset.g||'gr2')},true);
+// a grade chosen in the menu also sets the section's picker, so the page shows the same dates
+document.addEventListener('change',e=>{const s=e.target;if(!s.matches('.subg')||!s.value)return;const p=$(s.dataset.s);p.value=s.value;p.dispatchEvent(new Event('change',{bubbles:true}));s.closest('.calp').innerHTML=subMenu(s.dataset.s)});
 document.addEventListener('click',e=>{const b=e.target.closest('.subc');if(!b)return;navigator.clipboard.writeText(b.dataset.u).then(()=>{b.textContent='Copied ✓ Now paste it in Settings'},()=>{b.textContent=b.dataset.u})});
 function bookMsg(b){
   const L=[`📚 *${b.t}*`];if(b.a)L.push('by '+b.a);
