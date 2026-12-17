@@ -1,0 +1,858 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MathZo//Maths competition dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:MathZo · Grade 9
+X-WR-CALDESC:Maths competition dates and registration deadlines from MathZo
+ . Updates by itself.
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:mtrp-exam-main-20260314@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20260314
+DTEND;VALUE=DATE:20260315
+SUMMARY:MTRP exam
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#mtrp
+URL:https://mathzo.com/#mtrp
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:MTRP exam
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:stanford-math-tournament-exam-main-20260419@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20260419
+DTEND;VALUE=DATE:20260420
+SUMMARY:Stanford Math Tournament exam
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#stanfor
+ d-math-tournament
+URL:https://mathzo.com/#stanford-math-tournament
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Stanford Math Tournament exam
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:imo-reg-ioqm-20260725@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20260725
+DTEND;VALUE=DATE:20260726
+SUMMARY:IMO: registration closes (IOQM)
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#imo
+URL:https://mathzo.com/#imo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IMO: registration closes (IOQM)
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IMO: registration closes (IOQM)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:nmtc-reg-main-20260730@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20260730
+DTEND;VALUE=DATE:20260731
+SUMMARY:NMTC: registration closes
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#nmtc
+URL:https://mathzo.com/#nmtc
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:NMTC: registration closes
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:NMTC: registration closes
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:nmtc-exam-main-20260830@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20260830
+DTEND;VALUE=DATE:20260831
+SUMMARY:NMTC exam
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#nmtc
+URL:https://mathzo.com/#nmtc
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:NMTC exam
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:imo-exam-ioqm-20260906@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20260906
+DTEND;VALUE=DATE:20260907
+SUMMARY:IMO exam (IOQM)
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#imo
+URL:https://mathzo.com/#imo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IMO exam (IOQM)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hmmt-reg-hmmt-february-closed-20260920@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20260920
+DTEND;VALUE=DATE:20260921
+SUMMARY:HMMT: registration closes (HMMT February Closed)
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#hmmt
+URL:https://mathzo.com/#hmmt
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:HMMT: registration closes (HMMT February Closed)
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:HMMT: registration closes (HMMT February Closed)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hmmt-reg-hmmt-november-closed-20260920@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20260920
+DTEND;VALUE=DATE:20260921
+SUMMARY:HMMT: registration closes (HMMT November Closed)
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#hmmt
+URL:https://mathzo.com/#hmmt
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:HMMT: registration closes (HMMT November Closed)
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:HMMT: registration closes (HMMT November Closed)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:iymc-exam-qualification-round-20260927@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20260927
+DTEND;VALUE=DATE:20260928
+SUMMARY:IYMC exam (Qualification round)
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#iymc
+URL:https://mathzo.com/#iymc
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IYMC exam (Qualification round)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:university-of-waterloo-reg-csmc-and-cimc-20261022@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261022
+DTEND;VALUE=DATE:20261023
+SUMMARY:University of Waterloo: registration closes (CSMC & CIMC)
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#univers
+ ity-of-waterloo
+URL:https://mathzo.com/#university-of-waterloo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:University of Waterloo: registration closes (CSMC & CIMC)
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:University of Waterloo: registration closes (CSMC & CIMC)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:amc-reg-amc-10a-20261030@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261030
+DTEND;VALUE=DATE:20261031
+SUMMARY:AMC: registration closes (AMC 10A)
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#amc
+URL:https://mathzo.com/#amc
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:AMC: registration closes (AMC 10A)
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:AMC: registration closes (AMC 10A)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:amc-exam-amc-10a-20261106@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261106
+DTEND;VALUE=DATE:20261107
+SUMMARY:AMC exam (AMC 10A)
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#amc
+URL:https://mathzo.com/#amc
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:AMC exam (AMC 10A)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hmmt-exam-hmmt-november-20261107@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261107
+DTEND;VALUE=DATE:20261108
+SUMMARY:HMMT exam (HMMT November)
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#hmmt
+URL:https://mathzo.com/#hmmt
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:HMMT exam (HMMT November)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:iymc-exam-pre-final-round-20261108@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261108
+DTEND;VALUE=DATE:20261111
+SUMMARY:IYMC exam (Pre-final round)
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#iymc
+URL:https://mathzo.com/#iymc
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IYMC exam (Pre-final round)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:amc-reg-amc-10b-20261109@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261109
+DTEND;VALUE=DATE:20261110
+SUMMARY:AMC: registration closes (AMC 10B)
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#amc
+URL:https://mathzo.com/#amc
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:AMC: registration closes (AMC 10B)
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:AMC: registration closes (AMC 10B)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:imo-exam-rmo-20261115@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261115
+DTEND;VALUE=DATE:20261116
+SUMMARY:IMO exam (RMO)
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#imo
+URL:https://mathzo.com/#imo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IMO exam (RMO)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:amc-exam-amc-10b-20261116@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261116
+DTEND;VALUE=DATE:20261117
+SUMMARY:AMC exam (AMC 10B)
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#amc
+URL:https://mathzo.com/#amc
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:AMC exam (AMC 10B)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bebras-india-exam-main-20261116@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261116
+DTEND;VALUE=DATE:20261213
+SUMMARY:Bebras India exam
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#bebras-
+ india
+URL:https://mathzo.com/#bebras-india
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Bebras India exam
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:university-of-waterloo-exam-csmc-and-cimc-20261119@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261119
+DTEND;VALUE=DATE:20261120
+SUMMARY:University of Waterloo exam (CSMC & CIMC)
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#univers
+ ity-of-waterloo
+URL:https://mathzo.com/#university-of-waterloo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:University of Waterloo exam (CSMC & CIMC)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:indian-computing-olympiad-exam-zio-20261121@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261121
+DTEND;VALUE=DATE:20261122
+SUMMARY:Indian Computing Olympiad exam (ZIO)
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#indian-
+ computing-olympiad
+URL:https://mathzo.com/#indian-computing-olympiad
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Indian Computing Olympiad exam (ZIO)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:berkeley-math-tournament-reg-main-20261127@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261127
+DTEND;VALUE=DATE:20261128
+SUMMARY:Berkeley Math Tournament: registration closes
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#berkele
+ y-math-tournament
+URL:https://mathzo.com/#berkeley-math-tournament
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Berkeley Math Tournament: registration closes
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Berkeley Math Tournament: registration closes
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:berkeley-math-tournament-final-power-round-async-20261128@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261128
+DTEND;VALUE=DATE:20261130
+SUMMARY:Berkeley Math Tournament: Power Round Async
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#berkele
+ y-math-tournament
+URL:https://mathzo.com/#berkeley-math-tournament
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Berkeley Math Tournament: Power Round Async
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bebras-india-reg-main-20261130@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261201
+SUMMARY:Bebras India: registration closes
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#bebras-
+ india
+URL:https://mathzo.com/#bebras-india
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Bebras India: registration closes
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Bebras India: registration closes
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:berkeley-math-tournament-exam-main-20261205@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:Berkeley Math Tournament exam
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#berkele
+ y-math-tournament
+URL:https://mathzo.com/#berkeley-math-tournament
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Berkeley Math Tournament exam
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:iymc-exam-final-round-20261208@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:IYMC exam (Final round)
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#iymc
+URL:https://mathzo.com/#iymc
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IYMC exam (Final round)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:immc-reg-main-20261230@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:IMMC: registration closes
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#immc
+URL:https://mathzo.com/#immc
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IMMC: registration closes
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IMMC: registration closes
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:limit-exam-category-a-20270102@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:LIMIT exam (Category A)
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#limit
+URL:https://mathzo.com/#limit
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:LIMIT exam (Category A)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:infinity-exam-main-20270107@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270110
+SUMMARY:Infinity exam
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#infinit
+ y
+URL:https://mathzo.com/#infinity
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Infinity exam
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:imo-exam-inmo-20270117@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:IMO exam (INMO)
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#imo
+URL:https://mathzo.com/#imo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IMO exam (INMO)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ukmt-reg-imc-20270120@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:UKMT: registration closes (IMC)
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#ukmt
+URL:https://mathzo.com/#ukmt
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:UKMT: registration closes (IMC)
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:UKMT: registration closes (IMC)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:university-of-waterloo-reg-pascal-cayley-fermat-20270127@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270127
+DTEND;VALUE=DATE:20270128
+SUMMARY:University of Waterloo: registration closes (Pascal/Cayley/Fermat)
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#univers
+ ity-of-waterloo
+URL:https://mathzo.com/#university-of-waterloo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:University of Waterloo: registration closes (Pascal/Cayley/Ferm
+ at)
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:University of Waterloo: registration closes (Pascal/Cayley/Ferm
+ at)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ukmt-exam-imc-20270128@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:UKMT exam (IMC)
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#ukmt
+URL:https://mathzo.com/#ukmt
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:UKMT exam (IMC)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ipm-reg-main-20270131@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:IPM: registration closes
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#ipm
+URL:https://mathzo.com/#ipm
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IPM: registration closes
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IPM: registration closes
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:immc-final-main-20270201@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270427
+SUMMARY:IMMC: next round
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#immc
+URL:https://mathzo.com/#immc
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IMMC: next round
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:amc-final-aime-20270205@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270207
+SUMMARY:AMC: AIME
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#amc
+URL:https://mathzo.com/#amc
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:AMC: AIME
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:indian-computing-olympiad-final-inoi-20270206@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:Indian Computing Olympiad: INOI
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#indian-
+ computing-olympiad
+URL:https://mathzo.com/#indian-computing-olympiad
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Indian Computing Olympiad: INOI
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hmmt-exam-hmmt-february-20270213@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:HMMT exam (HMMT February)
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#hmmt
+URL:https://mathzo.com/#hmmt
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:HMMT exam (HMMT February)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:university-of-waterloo-exam-pascal-cayley-fermat-20270225@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270225
+DTEND;VALUE=DATE:20270226
+SUMMARY:University of Waterloo exam (Pascal/Cayley/Fermat)
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#univers
+ ity-of-waterloo
+URL:https://mathzo.com/#university-of-waterloo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:University of Waterloo exam (Pascal/Cayley/Fermat)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:university-of-waterloo-reg-fryer-galois-hypatia-20270311@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270311
+DTEND;VALUE=DATE:20270312
+SUMMARY:University of Waterloo: registration closes (Fryer/Galois/Hypatia)
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#univers
+ ity-of-waterloo
+URL:https://mathzo.com/#university-of-waterloo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:University of Waterloo: registration closes (Fryer/Galois/Hypat
+ ia)
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:University of Waterloo: registration closes (Fryer/Galois/Hypat
+ ia)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sasmo-exam-main-20270325@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270411
+SUMMARY:SASMO exam
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#sasmo
+URL:https://mathzo.com/#sasmo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:SASMO exam
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:math-kangaroo-reg-main-20270331@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:Math Kangaroo: registration closes
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#math-ka
+ ngaroo
+URL:https://mathzo.com/#math-kangaroo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Math Kangaroo: registration closes
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Math Kangaroo: registration closes
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:purple-comet-math-meet-exam-main-20270406@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270406
+DTEND;VALUE=DATE:20270416
+SUMMARY:Purple Comet! Math Meet exam
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#purple-
+ comet-math-meet
+URL:https://mathzo.com/#purple-comet-math-meet
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Purple Comet! Math Meet exam
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:university-of-waterloo-exam-fryer-galois-hypatia-20270408@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270408
+DTEND;VALUE=DATE:20270409
+SUMMARY:University of Waterloo exam (Fryer/Galois/Hypatia)
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#univers
+ ity-of-waterloo
+URL:https://mathzo.com/#university-of-waterloo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:University of Waterloo exam (Fryer/Galois/Hypatia)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:math-kangaroo-exam-main-20270417@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270501
+SUMMARY:Math Kangaroo exam
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#math-ka
+ ngaroo
+URL:https://mathzo.com/#math-kangaroo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Math Kangaroo exam
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ipm-exam-main-20270418@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270418
+DTEND;VALUE=DATE:20270419
+SUMMARY:IPM exam
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#ipm
+URL:https://mathzo.com/#ipm
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IPM exam
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:australian-mathematics-competition-reg-paper-20270625@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270625
+DTEND;VALUE=DATE:20270626
+SUMMARY:Australian Mathematics Competition: registration closes (paper)
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#austral
+ ian-mathematics-competition
+URL:https://mathzo.com/#australian-mathematics-competition
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Australian Mathematics Competition: registration closes (paper)
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Australian Mathematics Competition: registration closes (paper)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:imo-exam-imo-hungary-20270716@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270716
+DTEND;VALUE=DATE:20270727
+SUMMARY:IMO exam (IMO Hungary)
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#imo
+URL:https://mathzo.com/#imo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IMO exam (IMO Hungary)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:australian-mathematics-competition-reg-online-20270730@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270730
+DTEND;VALUE=DATE:20270731
+SUMMARY:Australian Mathematics Competition: registration closes (online)
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#austral
+ ian-mathematics-competition
+URL:https://mathzo.com/#australian-mathematics-competition
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Australian Mathematics Competition: registration closes (online
+ )
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Australian Mathematics Competition: registration closes (online
+ )
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:australian-mathematics-competition-exam-main-20270803@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270803
+DTEND;VALUE=DATE:20270806
+SUMMARY:Australian Mathematics Competition exam
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#austral
+ ian-mathematics-competition
+URL:https://mathzo.com/#australian-mathematics-competition
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Australian Mathematics Competition exam
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
