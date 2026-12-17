@@ -1,0 +1,99 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MathZo//Maths competition dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:MathZo · Grade 8 camps
+X-WR-CALDESC:Maths competition and camp dates and deadlines from MathZo. Up
+ dates by itself.
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:roots-online-camp-camp-20261112@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261112
+DTEND;VALUE=DATE:20261116
+SUMMARY:Roots online camp
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#roots-o
+ nline-camp
+URL:https://mathzo.com/#roots-online-camp
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Roots online camp
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ag-mnc-apply-20261125@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261125
+DTEND;VALUE=DATE:20261126
+SUMMARY:AG MNC: applications close
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#ag-mnc
+URL:https://mathzo.com/#ag-mnc
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:AG MNC: applications close
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:AG MNC: applications close
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ag-mnc-camp-20261225@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20270101
+SUMMARY:AG MNC camp
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#ag-mnc
+URL:https://mathzo.com/#ag-mnc
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:AG MNC camp
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:epsilon-india-apply-20270215@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:Epsilon India: applications close
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#epsilon
+ -india
+URL:https://mathzo.com/#epsilon-india
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Epsilon India: applications close
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Epsilon India: applications close
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:epsilon-india-camp-20270508@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270523
+SUMMARY:Epsilon India camp
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#epsilon
+ -india
+URL:https://mathzo.com/#epsilon-india
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Epsilon India camp
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

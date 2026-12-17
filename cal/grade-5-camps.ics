@@ -1,0 +1,48 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MathZo//Maths competition dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:MathZo · Grade 5 camps
+X-WR-CALDESC:Maths competition and camp dates and deadlines from MathZo. Up
+ dates by itself.
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:epsilon-india-apply-20270215@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:Epsilon India: applications close
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#epsilon
+ -india
+URL:https://mathzo.com/#epsilon-india
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Epsilon India: applications close
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Epsilon India: applications close
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:epsilon-india-camp-20270508@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270523
+SUMMARY:Epsilon India camp
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#epsilon
+ -india
+URL:https://mathzo.com/#epsilon-india
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Epsilon India camp
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

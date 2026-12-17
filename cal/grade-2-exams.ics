@@ -1,0 +1,158 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MathZo//Maths competition dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:MathZo · Grade 2 exams
+X-WR-CALDESC:Maths competition and camp dates and deadlines from MathZo. Up
+ dates by itself.
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:ipm-reg-main-20270131@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:IPM: registration closes
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#ipm
+URL:https://mathzo.com/#ipm
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IPM: registration closes
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IPM: registration closes
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sasmo-exam-main-20270325@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270411
+SUMMARY:SASMO exam
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#sasmo
+URL:https://mathzo.com/#sasmo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:SASMO exam
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:math-kangaroo-reg-main-20270331@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:Math Kangaroo: registration closes
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#math-ka
+ ngaroo
+URL:https://mathzo.com/#math-kangaroo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Math Kangaroo: registration closes
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Math Kangaroo: registration closes
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:math-kangaroo-exam-main-20270417@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270501
+SUMMARY:Math Kangaroo exam
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#math-ka
+ ngaroo
+URL:https://mathzo.com/#math-kangaroo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Math Kangaroo exam
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ipm-exam-main-20270418@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270418
+DTEND;VALUE=DATE:20270419
+SUMMARY:IPM exam
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#ipm
+URL:https://mathzo.com/#ipm
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:IPM exam
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:australian-mathematics-competition-reg-paper-20270625@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270625
+DTEND;VALUE=DATE:20270626
+SUMMARY:Australian Mathematics Competition: registration closes (paper)
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#austral
+ ian-mathematics-competition
+URL:https://mathzo.com/#australian-mathematics-competition
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Australian Mathematics Competition: registration closes (paper)
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Australian Mathematics Competition: registration closes (paper)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:australian-mathematics-competition-reg-online-20270730@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270730
+DTEND;VALUE=DATE:20270731
+SUMMARY:Australian Mathematics Competition: registration closes (online)
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#austral
+ ian-mathematics-competition
+URL:https://mathzo.com/#australian-mathematics-competition
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Australian Mathematics Competition: registration closes (online
+ )
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Australian Mathematics Competition: registration closes (online
+ )
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:australian-mathematics-competition-exam-main-20270803@mathzo.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270803
+DTEND;VALUE=DATE:20270806
+SUMMARY:Australian Mathematics Competition exam
+DESCRIPTION:Details & official links on MathZo: https://mathzo.com/#austral
+ ian-mathematics-competition
+URL:https://mathzo.com/#australian-mathematics-competition
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Australian Mathematics Competition exam
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
